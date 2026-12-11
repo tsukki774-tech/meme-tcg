@@ -80,6 +80,8 @@
     .pack-tab.active.vol3 { border-color: #a55eea; background: #2d1846; box-shadow: 0 0 12px rgba(165,94,234,0.5); }
     .pack-tab.active.vol4 { border-color: #00ff88; background: #0d3b26; box-shadow: 0 0 12px rgba(0,255,136,0.5); }
     .pack-tab.active.vol5 { border-color: #ff6b9d; background: #3b1228; box-shadow: 0 0 14px rgba(255,107,157,0.55); }
+    .pack-tab.active.vol6 { border-color: #00d2ff; background: #0c2b45; box-shadow: 0 0 14px rgba(0,210,255,0.6); }
+    .pack-tab.active.vol7 { border-color: #a855f7; background: #26103d; box-shadow: 0 0 14px rgba(168,85,247,0.65); }
     .pack-center { text-align: center; }
     .pack-btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 15px; }
 
@@ -123,6 +125,16 @@
       background: linear-gradient(135deg, #3b0a2a 0%, #b82973 45%, #ffd32a 100%);
       border-color: #ff9ff3;
       box-shadow: 0 10px 28px rgba(255, 107, 157, 0.55), inset 0 0 22px rgba(255, 255, 255, 0.28);
+    }
+    .real-pack.vol6 {
+      background: linear-gradient(135deg, #07192f 0%, #0d4b7a 45%, #00f2fe 100%);
+      border-color: #70e1f5;
+      box-shadow: 0 10px 28px rgba(0, 210, 255, 0.55), inset 0 0 22px rgba(255, 255, 255, 0.3);
+    }
+    .real-pack.vol7 {
+      background: linear-gradient(135deg, #140724 0%, #4c1d95 48%, #dc2626 100%);
+      border-color: #c084fc;
+      box-shadow: 0 10px 28px rgba(168, 85, 247, 0.6), inset 0 0 22px rgba(255, 255, 255, 0.25);
     }
     .pack-crimp-top, .pack-crimp-bottom {
       height: 22px; width: 100%;
@@ -926,7 +938,7 @@
     }
 
   
-    /* v3.0.8 iPadOS Chrome/Safari 完全互換タッチ・スクロールCSS */
+    /* v3.9.8 iPadOS Chrome/Safari 完全互換タッチ・スクロールCSS */
     html, body {
       overflow-y: auto !important;
       overflow-x: hidden !important;
@@ -955,7 +967,7 @@
     }
 
   
-    /* v3.0.8 ホーム画面・カオスネット掲示板＆弾幕タイムライン背景 */
+    /* v3.9.8 ホーム画面・カオスネット掲示板＆弾幕タイムライン背景 */
     #home-chaos-bg {
       position: fixed;
       top: 0;
@@ -1050,7 +1062,7 @@
 
 
     /* ============================================================
-       v3.0.0 新サイバー・ネオン3カラム・ホーム画面UI
+       v3.9.0 新サイバー・ネオン3カラム・ホーム画面UI
        ============================================================ */
     #home-screen {
       max-width: none !important;
@@ -1590,7 +1602,7 @@
     }
 
   
-    /* ================= デュアル・プレイマット・アリーナ（新バトルUI v3.0） ================= */
+    /* ================= デュアル・プレイマット・アリーナ（新バトルUI v3.9） ================= */
     #game-screen.arena-v2 {
       gap: 4px;
       padding: 6px 8px 8px 8px;
@@ -2228,7 +2240,88 @@
       100% { filter: hue-rotate(360deg); }
     }
 
-  </style>
+  
+    /* ================= 演出11: 凱旋GODフリーズ演出 ================= */
+    .gaisen-bg {
+      background: #000000 !important;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .gaisen-prompt-text {
+      font-size: clamp(1.5rem, 5vw, 2.5rem);
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: #ffd32a;
+      text-shadow: 0 0 16px rgba(255, 211, 42, 0.95), 0 2px 6px #000;
+      min-height: 2.8rem;
+      margin-bottom: 18px;
+      animation: gaisenPulse 0.65s ease-in-out infinite alternate;
+    }
+    @keyframes gaisenPulse {
+      from { transform: scale(0.97); opacity: 0.85; }
+      to { transform: scale(1.04); opacity: 1; }
+    }
+    .gaisen-god-row {
+      display: flex;
+      gap: clamp(14px, 4vw, 34px);
+      align-items: center;
+      justify-content: center;
+      min-height: 120px;
+    }
+    .gaisen-letter {
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: clamp(4.2rem, 15vw, 7.5rem);
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(180deg, #fff7cc 0%, #ffd32a 38%, #d97706 72%, #fffbeb 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 22px rgba(255, 211, 42, 0.95)) drop-shadow(0 4px 10px #000);
+      opacity: 0;
+      transform: scale(2.4);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.18s ease;
+    }
+    .gaisen-letter.shown {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .gaisen-temple-finale {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(255,245,180,0.95) 0%, rgba(255,180,0,0.65) 35%, rgba(120,53,15,0.88) 72%, #090d16 100%);
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.85);
+      transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 5;
+    }
+    .gaisen-temple-finale.shown {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .gaisen-final-logo {
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: clamp(4.8rem, 18vw, 9rem);
+      font-weight: 900;
+      letter-spacing: 8px;
+      background: linear-gradient(180deg, #ffffff 0%, #fef08a 30%, #f59e0b 68%, #78350f 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 32px rgba(255, 255, 255, 0.95)) drop-shadow(0 6px 18px rgba(0, 0, 0, 0.9));
+      animation: gaisenLogoShine 0.9s ease-in-out infinite alternate;
+    }
+    @keyframes gaisenLogoShine {
+      from { filter: drop-shadow(0 0 24px rgba(255, 211, 42, 0.95)) drop-shadow(0 6px 18px #000); }
+      to { filter: drop-shadow(0 0 46px rgba(255, 255, 255, 1)) drop-shadow(0 6px 22px #000); }
+    }
+</style>
 </head>
 <body>
   <audio id="home-bgm-audio" src="home_bgm.mp3" loop preload="auto"></audio>
@@ -2405,11 +2498,11 @@
             <button type="button" id="btn-toggle-sound" class="cyber-mini-btn cyber-panel-cyan" title="効果音 ON/OFF 切替">🔊 音ON</button>
           </div>
 
-          <div class="cyber-event-card cyber-panel-cyan" onclick="document.getElementById('nav-pack').click(); setTimeout(function(){ var t5=document.getElementById('tab-pack-5'); if(t5) t5.click(); }, 50);">
-            <span class="cyber-pill-badge cyber-pill-event">NEW VOL.5</span>
+          <div class="cyber-event-card cyber-panel-cyan" onclick="document.getElementById('nav-pack').click(); setTimeout(function(){ var t7=document.getElementById('tab-pack-7'); if(t7) t7.click(); }, 50);">
+            <span class="cyber-pill-badge cyber-pill-event">NEW VOL.7</span>
             <div class="cyber-event-hint">◀ タップでパックへ</div>
-            <div class="cyber-event-title">📱 第5弾ソシャゲ＆罠編</div>
-            <div class="cyber-event-desc">トレンド＆伏せ構文解禁！</div>
+            <div class="cyber-event-title">👻 第7弾都市伝説＆SCP編</div>
+            <div class="cyber-event-desc">次元追放＆深淵怪談GOD降臨！</div>
           </div>
         </div>
 
@@ -2441,6 +2534,7 @@
         <button type="button" class="sub-btn shop-tab-btn active" data-shoptab="titles" style="padding:6px 12px; font-size:0.8rem;">🏷️ プレイヤー称号</button>
         <button type="button" class="sub-btn shop-tab-btn" data-shoptab="holo" style="padding:6px 12px; font-size:0.8rem;">🌟 ホロ加工</button>
         <button type="button" class="sub-btn shop-tab-btn" data-shoptab="playmats" style="padding:6px 12px; font-size:0.8rem;">🎨 プレイマット</button>
+        <button type="button" class="sub-btn shop-tab-btn" data-shoptab="legend" style="padding:6px 12px; font-size:0.8rem; border-color:#ffd32a; color:#ffd32a;">👑 伝説のカード</button>
       </div>
 
       <div id="bp-shop-content"></div>
@@ -2608,8 +2702,9 @@
         <div class="admin-btn-grid">
           <button id="admin-unlock-all" class="admin-btn">通常カード全種3枚入手</button>
           <button id="admin-clear-col" class="admin-btn">所持カードリセット</button>
-          <button id="admin-unlock-admin-cards" class="admin-btn" style="grid-column: 1 / -1; border-color:#00ff88; background:#0d2b1d; color:#00ff88;">👑 管理者専用カード（全3種）を各3枚入手</button>
+          <button id="admin-unlock-admin-cards" class="admin-btn" style="grid-column: 1 / -1; border-color:#00ff88; background:#0d2b1d; color:#00ff88;">👑 管理者専用カード（全14種）を各3枚入手</button>
           <button id="admin-unlock-admin-title" class="admin-btn" style="grid-column: 1 / -1; border-color:#ffd32a; background:#2b1f05; color:#ffd32a;">🔰 隠し称号【ADMIN】を解放＆装備</button>
+          <button id="admin-copy-admin-deck" class="admin-btn" style="grid-column: 1 / -1; border-color:#38bdf8; background:#092338; color:#38bdf8;">🔰 【ADMIN】全40枚ADMINデッキをマイデッキに即セット</button>
         </div>
       </div>
 
@@ -2636,6 +2731,7 @@
           <button id="admin-preview-god" class="admin-btn" style="flex:1; padding:6px;">🌈 プレビュー枠: GOD</button>
         </div>
         <div class="admin-btn-grid">
+          <button class="admin-btn admin-cutin-btn" data-cutin="gaisen" style="grid-column: 1 / -1; border-color:#ffd32a; background:#2b1f05; color:#ffd32a; font-weight:900;">🏛️ 凱旋GODフリーズ演出（GOD専用・手動押下）</button>
           <button class="admin-btn admin-cutin-btn" data-cutin="bsod">💻 ブルースクリーン</button>
           <button class="admin-btn admin-cutin-btn" data-cutin="notif">📱 通知万バズ</button>
           <button class="admin-btn admin-cutin-btn" data-cutin="jikai">🎰 次回予告</button>
@@ -2670,6 +2766,8 @@
       <button id="tab-pack-3" class="pack-tab">🎬 第3弾：アニメミーム＆名言編</button>
       <button id="tab-pack-4" class="pack-tab">🎮 第4弾：ゲーム＆RTA編</button>
       <button id="tab-pack-5" class="pack-tab">📱 第5弾：ソシャゲ＆SNSバズ編</button>
+      <button id="tab-pack-6" class="pack-tab">🤖 第6弾：AI・テクノロジー編</button>
+      <button id="tab-pack-7" class="pack-tab">👻 第7弾：都市伝説＆SCP編</button>
     </div>
 
     <div class="pack-center">
@@ -2857,6 +2955,24 @@
       </div>
     </div>
 
+    <!-- 演出11: 凱旋GODフリーズ演出 -->
+    <div id="scene-gaisen" class="effect-scene gaisen-bg">
+      <div id="gaisen-prompt-text" class="gaisen-prompt-text"></div>
+      <div class="gaisen-god-row">
+        <div id="gaisen-char-g" class="gaisen-letter">G</div>
+        <div id="gaisen-char-o" class="gaisen-letter">O</div>
+        <div id="gaisen-char-d" class="gaisen-letter">D</div>
+      </div>
+      <div id="gaisen-sub-hint" style="margin-top:20px; font-size:0.9rem; color:#d4af37; letter-spacing:2px;"></div>
+      <div id="gaisen-temple-finale" class="gaisen-temple-finale">
+        <div style="font-size:2.4rem; margin-bottom:4px; filter:drop-shadow(0 2px 8px #000);">🏛️⚡👑⚡🏛️</div>
+        <div id="gaisen-final-logo" class="gaisen-final-logo">GOD</div>
+        <div style="font-size:1.25rem; font-weight:900; color:#fff; background:rgba(0,0,0,0.68); padding:6px 20px; border-radius:999px; border:2px solid #ffd32a; letter-spacing:3px; margin-top:6px;">
+          神々の凱旋・GOD降臨!!
+        </div>
+      </div>
+    </div>
+
   
 
   </div>
@@ -3003,6 +3119,7 @@
     <div id="step-mode" class="setup-box">
       <h3>対戦モードを選択</h3>
       <button id="btn-mode-cpu" class="menu-btn">🤖 CPU・ボスバトル（最大1000バズP）</button>
+      <button type="button" id="btn-mode-streak" onclick="if(window.openStreakModal)window.openStreakModal();" class="menu-btn" style="background:linear-gradient(135deg, #450a0a 0%, #991b1b 50%, #d97706 100%); border-color:#fbbf24; color:#fff; box-shadow:0 0 14px rgba(251,191,36,0.4); position:relative; z-index:20; pointer-events:auto; cursor:pointer;">🔥 100連勝サバイバル（完全一発勝負・10連勝ごと限定カード）</button>
       <button id="btn-mode-local" class="menu-btn">📱 1台の端末で2人対戦</button>
       <button id="btn-mode-online" class="menu-btn">🌐 オンライン対戦（ランダム / 友達）</button>
     </div>
@@ -3057,6 +3174,39 @@
     </div>
   </div>
 
+
+  <!-- 100連勝サバイバル・モーダル（v3.9） -->
+  <div id="streak-survival-modal" class="overlay-screen" style="display:none; pointer-events:none; position:fixed; inset:0; background:rgba(5,10,20,0.88); z-index:9500; align-items:center; justify-content:center; padding:12px;">
+    <div style="background:#0f172a; border:2px solid #fbbf24; border-radius:14px; max-width:520px; width:100%; max-height:88vh; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 0 30px rgba(251,191,36,0.35);">
+      <div style="padding:12px 16px; background:linear-gradient(90deg, #450a0a, #78350f); display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #fbbf24;">
+        <h3 style="margin:0; color:#fde047; font-size:1.05rem;">🔥 100連勝サバイバル（完全一発勝負）</h3>
+        <button type="button" id="btn-close-streak-modal" onclick="if(window.closeStreakModal)window.closeStreakModal();" style="background:#1e293b; border:1px solid #94a3b8; color:#fff; border-radius:6px; padding:4px 10px; cursor:pointer;">✕ 閉じる</button>
+      </div>
+      <div style="padding:14px; overflow-y:auto; display:flex; flex-direction:column; gap:10px;">
+        <div style="background:#1e293b; border-radius:10px; padding:10px 12px; font-size:0.82rem; color:#e2e8f0; line-height:1.5;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <strong style="color:#fbbf24;">⚔️ サバイバル鉄則</strong>
+            <span style="background:#0f172a; border:1px solid #fbbf24; color:#fde047; padding:2px 8px; border-radius:999px; font-weight:bold;">自己ベスト: <span id="streak-best-val">0 連勝</span></span>
+          </div>
+          ・敗北・降参で<strong>即0連勝にリセット（完全一発勝負）</strong><br>
+          ・メンタルHPは連戦引き継ぎ（1勝ごとに<strong>HP+6回復</strong>＆BP獲得）<br>
+          ・<strong>10戦ごと</strong>に門番ボス登場、<strong>100戦目</strong>に最終試練ボス降臨！
+        </div>
+
+        <div id="streak-resume-box" style="display:none; background:rgba(0,210,255,0.12); border:1px solid #00d2ff; border-radius:10px; padding:10px;">
+          <div id="streak-resume-info" style="font-size:0.84rem; color:#7dd3fc; font-weight:bold; margin-bottom:6px;"></div>
+          <button type="button" id="btn-streak-resume" onclick="if(window.resumeStreakRun)window.resumeStreakRun();" class="primary-btn" style="width:100%; background:linear-gradient(90deg, #0284c7, #06b6d4);">▶️ 中断した連勝の続きから再開</button>
+        </div>
+
+        <button type="button" id="btn-streak-start-new" onclick="if(window.startNewStreakRun)window.startNewStreakRun();" class="primary-btn" style="width:100%; font-size:1rem; padding:11px; background:linear-gradient(90deg, #b91c1c, #d97706); border:1px solid #fde047;">🔥 1戦目から挑戦開始！（一発勝負）</button>
+
+        <div style="font-size:0.85rem; font-weight:bold; color:#fde047; margin-top:4px;">🎁 10連勝ごとの限定報酬カード一覧（タップで詳細）</div>
+        <div id="streak-milestones-grid" style="display:flex; flex-direction:column; gap:6px;"></div>
+      </div>
+    </div>
+  </div>
+
+
   <!-- 5. バトル画面 -->
   
 
@@ -3088,6 +3238,7 @@
         <button id="btn-danmaku-toggle" class="action-btn arena-mini-btn" style="border-color:#00d2ff; color:#00d2ff;">💬 弾幕ON</button>
         <button id="btn-battle-bgm-toggle" class="action-btn arena-mini-btn" style="border-color:#ff4757;">🔥 BGM</button>
         <button id="btn-battle-sfx-toggle" class="action-btn arena-mini-btn" style="border-color:#ffd32a;">🔊 効果音</button>
+        <button id="btn-battle-surrender" class="action-btn arena-mini-btn" style="border-color:#ff4757; color:#ff6b81;">🏳️ 降参</button>
       </div>
     </div>
 
@@ -3201,8 +3352,9 @@
     </div>
   </div>
 
-  <div id="ver-stamp-badge">v3.0.8</div>
+  <div id="ver-stamp-badge">v3.9.8</div>
   <!-- インライン統合スクリプト（キャッシュ完全回避・即時実行版） -->
+  
   <script>
 // cards.js - カード一覧・レンタルデッキ・ミッションデータ定義
 
@@ -3211,6 +3363,20 @@ const ALL_CARDS = [
   { id: "admin_ban_hammer", pack: 0, isAdminOnly: true, name: "【ADMIN】開発者の特権（BANハンマー）", type: "spell", era: "運営", rarity: "ADMIN", cost: 0, icon: "🔨", desc: "【管理者専用】相手場のミームを無敵バリアごと全消滅＆相手手札2枚破壊＆自分メンタル全回復・ギガ最大！" },
   { id: "admin_god_dev", pack: 0, isAdminOnly: true, name: "【ADMIN】作者の気まぐれ（仕様変更）", type: "meme", era: "運営", rarity: "ADMIN", cost: 1, atk: 99, hp: 99, freshness: 99, icon: "👑", desc: "【管理者専用】召喚時：相手の場のミームを全て奪い取り、自身に無敵バリア（🛡️）を付与して降臨！" },
   { id: "admin_debug_mode", pack: 0, isAdminOnly: true, name: "【ADMIN】デバッグモード起動", type: "spell", era: "運営", rarity: "ADMIN", cost: 0, icon: "💻", desc: "【管理者専用】山札から3枚ドローし、このターン中自分の手札すべてのコストを0にする！" },
+  { id: "admin_one_shot_kill", pack: 0, isAdminOnly: true, name: "【ADMIN】強制勝利コマンド（/win）", type: "spell", era: "運営", rarity: "ADMIN", cost: 0, icon: "⚡", desc: "【管理者専用】相手のメンタルに20ダメージを与え、1枚ドローする！" },
+  { id: "admin_rollback", pack: 0, isAdminOnly: true, name: "【ADMIN】サーバーロールバック（巻き戻し）", type: "spell", era: "運営", rarity: "ADMIN", cost: 0, icon: "⏪", desc: "【管理者専用】相手の手札と伏せ構文を全て消滅させ、自分のメンタルを20に完全回復！" },
+  { id: "admin_infinite_giga", pack: 0, isAdminOnly: true, name: "【ADMIN】無制限サーバー帯域（∞ギガ）", type: "spell", era: "運営", rarity: "ADMIN", cost: 0, icon: "♾️", desc: "【管理者専用】自分の最大ギガを10・現在ギガを10にし、山札から4枚ドローする！" },
+  { id: "admin_root_sentinel", pack: 0, isAdminOnly: true, name: "【ADMIN】ルート権限ガーディアン", type: "meme", era: "運営", rarity: "ADMIN", cost: 0, atk: 50, hp: 50, freshness: 99, icon: "🛡️", desc: "【管理者専用】コスト0・ATK50/HP50！召喚時：味方全体に無敵バリア＆攻撃力+20！" },
+  { id: "admin_firewall_trap", pack: 0, isAdminOnly: true, name: "【ADMIN】運営鉄壁ファイアウォール", type: "trap", era: "運営", rarity: "ADMIN", cost: 0, icon: "🧱", desc: "【管理者専用・伏せ】相手がミームを召喚した時に自動発動！そのミームを消滅させ自分は2枚ドロー！" },
+  { id: "admin_counter_ban_trap", pack: 0, isAdminOnly: true, name: "【ADMIN】不正アクセス即遮断（IP永久凍結）", type: "trap", era: "運営", rarity: "ADMIN", cost: 0, icon: "🚨", desc: "【管理者専用・伏せ】相手が直接攻撃してきた時に自動発動！攻撃無効化＋相手盤面全消滅＋相手本体に10ダメージ！" },
+  { id: "admin_sysop_dragon", pack: 0, isAdminOnly: true, name: "【ADMIN】システムオペレーター竜", type: "meme", era: "運営", rarity: "ADMIN", cost: 0, atk: 77, hp: 77, freshness: 99, icon: "🐉", desc: "【管理者専用】召喚時：相手本体に10ダメージ＆味方全体の攻撃力+30＆2枚ドロー！" },
+  { id: "admin_patch_buff", pack: 0, isAdminOnly: true, name: "【ADMIN】緊急上方修正パッチ（数値10倍）", type: "spell", era: "運営", rarity: "ADMIN", cost: 0, icon: "📈", desc: "【管理者専用】味方全体の攻撃力とHPを2倍（最低+30）にし、無敵バリアを付与！" },
+  { id: "admin_account_seize", pack: 0, isAdminOnly: true, name: "【ADMIN】アカウント権限奪取（乗っ取り）", type: "spell", era: "運営", rarity: "ADMIN", cost: 0, icon: "🔑", desc: "【管理者専用】相手の場のミームを全て自分の場へ奪い取り、即攻撃可能にする！" },
+  { id: "admin_maintenance_trend", pack: 0, isAdminOnly: true, name: "【ADMIN】緊急メンテナンス突入", type: "trend", era: "運営", rarity: "ADMIN", cost: 0, icon: "🚧", desc: "【管理者専用・トレンド】発動時：相手盤面を全消滅！場にある間、毎ターン開始時に自分のギガ10＆3枚ドロー！" },
+  { id: "admin_god_bot", pack: 0, isAdminOnly: true, name: "【ADMIN】巡回監視AIモデレーター零号機", type: "meme", era: "運営", rarity: "ADMIN", cost: 0, atk: 30, hp: 30, freshness: 99, icon: "🤖", desc: "【管理者専用】コスト0！召喚時：相手の手札を全て消滅させ、山札から2枚ドロー！" },
+
+  // ================= ショップ限定・伝説のカード（pack: 0 / 100万BP専売・パック排出なし） =================
+  { id: "god_genesis_meme", pack: 0, isShopLegend: true, shopPrice: 1000000, name: "【伝説】インターネットの創世神（アダム＆イヴ・オブ・ミーム）", type: "meme", era: "創世神", rarity: "GOD", cost: 8, atk: 10, hp: 10, freshness: 7, icon: "👑", desc: "【100万BP伝説神】無敵バリア貫通！召喚時：味方全体の攻撃力+5・HP+5＆無敵バリア付与＋山札から3枚ドロー＋相手場のミームを全て消滅＆相手本体に5ダメージ！" },
 
   // ================= 第1弾（pack: 1 / 全42種） =================
   { id: "god_internet", pack: 1, name: "インターネットの集合知", type: "meme", era: "2ch", rarity: "GOD", cost: 6, atk: 7, hp: 7, freshness: 5, icon: "🌌", desc: "【神降臨】召喚時：味方全員の攻撃力+2＆無敵バリア付与＆カードを2枚ドロー！" },
@@ -3450,7 +3616,7 @@ const ALL_CARDS = [
   { id: "trend_pickup_up", pack: 5, name: "【トレンド】ピックアップ確率UP祭", type: "trend", era: "ソシャゲ", rarity: "R", cost: 2, icon: "💎", desc: "【トレンド】場にある間、お互いの「ソシャゲ」ミームの攻撃力+2＆ターン開始時にメンタル1回復！" },
 
   // --- 伏せ構文（トラップ / type: "trap" / 5種） ---
-  { id: "trap_block_report", pack: 5, name: "【伏せ】ブロック＆通報", type: "trap", era: "ソシャゲ", rarity: "SR", cost: 2, icon: "🚫", desc: "【伏せ構文】相手ミームが直接攻撃してきた時に自動発動！攻撃を無効化し、そのミームを破壊する！" },
+  { id: "trap_block_report", pack: 5, name: "【伏せ】ブロック＆通報", type: "trap", era: "ソシャゲ", rarity: "SR", cost: 2, icon: "🚫", desc: "【伏せ構文】相手ミームが直接攻撃してきた時に自動発動！その直接攻撃を無効化し、攻撃ミームの攻撃力-2＆鮮度-1！" },
   { id: "trap_gyotaku", pack: 5, name: "【伏せ】魚拓（スクショ保存）", type: "trap", era: "ソシャゲ", rarity: "R", cost: 1, icon: "📸", desc: "【伏せ構文】相手が構文（スペル）を発動した時に自動発動！自分は山札から2枚ドローする！" },
   { id: "trap_airp_police", pack: 5, name: "【伏せ】エアプ警察の指摘", type: "trap", era: "ソシャゲ", rarity: "SR", cost: 2, icon: "🛡️", desc: "【伏せ構文】相手がコスト4以上のミームを召喚した時に自動発動！そのミームの攻撃力を0＆鮮度-1！" },
   { id: "trap_enjo_counter", pack: 5, name: "【伏せ】炎上カウンター", type: "trap", era: "ソシャゲ", rarity: "R", cost: 2, icon: "💣", desc: "【伏せ構文】相手ミームが自分のミームを攻撃した時に自動発動！相手本体に3ダメ＆攻撃したミームに2ダメ！" },
@@ -3484,7 +3650,117 @@ const ALL_CARDS = [
   { id: "n_friend_point", pack: 5, name: "フレンドポイント召喚の星1", type: "meme", era: "ソシャゲ", rarity: "N", cost: 0, atk: 1, hp: 1, freshness: 2, icon: "⭐", desc: "コスト0で出せる軽量ソシャゲユニット。" },
   { id: "n_wifi_lost", pack: 5, name: "通信エラー（リトライ連打）", type: "spell", era: "ソシャゲ", rarity: "N", cost: 1, icon: "📶", desc: "相手ミーム1体の攻撃力を-2し、相手本体に1ダメージ。" },
   { id: "n_login_bonus", pack: 5, name: "連続ログインボーナス", type: "spell", era: "ソシャゲ", rarity: "N", cost: 1, icon: "🎁", desc: "味方ミーム1体のHPを2回復し、鮮度を+1＆自分のメンタル1回復。" },
-  { id: "n_gacha_salt", pack: 5, name: "爆死スクショ供養勢", type: "meme", era: "ソシャゲ", rarity: "N", cost: 2, atk: 2, hp: 3, freshness: 3, icon: "🧂", desc: "召喚時：自分のメンタルを2回復する。" }
+  { id: "n_gacha_salt", pack: 5, name: "爆死スクショ供養勢", type: "meme", era: "ソシャゲ", rarity: "N", cost: 2, atk: 2, hp: 3, freshness: 3, icon: "🧂", desc: "召喚時：自分のメンタルを2回復する。" },
+
+  // ================= 第6弾：AI・テクノロジー＆未来インターネット編（pack: 6 / 全34種） =================
+  // --- GOD (2種) ---
+  { id: "god_singularity", pack: 6, name: "シンギュラリティ到達（自我を持ったAI）", type: "meme", era: "AI・テック", rarity: "GOD", cost: 8, atk: 8, hp: 8, freshness: 5, icon: "🧠", desc: "【神降臨】召喚時：味方全体の攻撃力+3・HP+3＆無敵バリア付与＋2枚ドロー＋相手本体に3ダメージ！" },
+  { id: "god_unplug_server", pack: 6, name: "サーバー物理破壊（コンセント引き抜き）", type: "spell", era: "AI・テック", rarity: "GOD", cost: 6, icon: "🔌", desc: "【神構文】発動中の【トレンド】・お互いの【伏せ構文】・場のミームを全て消滅させ、お互いのギガを3にする！" },
+
+  // --- トレンドカード（3種） ---
+  { id: "trend_ai_art_war", pack: 6, name: "【トレンド】AIイラスト絵柄論争", type: "trend", era: "AI・テック", rarity: "SR", cost: 2, icon: "🎨", desc: "【トレンド】場にある間、お互いのターン開始時にランダムな手札1枚を捨てて2枚ドローする！" },
+  { id: "trend_deepfake_chaos", pack: 6, name: "【トレンド】ディープフェイク氾濫期", type: "trend", era: "AI・テック", rarity: "SR", cost: 2, icon: "🎭", desc: "【トレンド】場にある間、お互いの「AI・テック」ミームの攻撃力+2＆無敵バリアを貫通して本体攻撃はできないがドロー+1！" },
+  { id: "trend_gpu_shortage", pack: 6, name: "【トレンド】GPU高騰・マイニング特需", type: "trend", era: "AI・テック", rarity: "R", cost: 2, icon: "🖥️", desc: "【トレンド】場にある間、お互いのコスト5以上のミームは召喚コスト+1（実質手札コスト増加）＆「AI・テック」HP+1！" },
+
+  // --- 伏せ構文（3種） ---
+  { id: "trap_captcha_robot", pack: 6, name: "【伏せ】私はロボットではありません", type: "trap", era: "AI・テック", rarity: "SR", cost: 2, icon: "🤖", desc: "【伏せ構文】相手が構文（スペル）を発動した時に自動発動！相手の残りギガを0にし、自分は1枚ドロー！" },
+  { id: "trap_prompt_injection", pack: 6, name: "【伏せ】プロンプトインジェクション", type: "trap", era: "AI・テック", rarity: "UR", cost: 2, icon: "💉", desc: "【伏せ構文】相手がミームを召喚した時に自動発動！そのミームの攻撃力を2奪い、自分の場のランダムな味方1体に+2付与！" },
+  { id: "trap_copyright_ai", pack: 6, name: "【伏せ】無断学習ブロッカー（ノイズ加工）", type: "trap", era: "AI・テック", rarity: "R", cost: 1, icon: "🛡️", desc: "【伏せ構文】相手ミームが直接攻撃してきた時に自動発動！受けるダメージを無効化し、自分のメンタルを2回復！" },
+
+  // --- UR (3種) ---
+  { id: "ur_deepfake_master", pack: 6, name: "ディープフェイク職人（本人より本人）", type: "meme", era: "AI・テック", rarity: "UR", cost: 4, atk: 3, hp: 4, freshness: 4, icon: "🎭", desc: "召喚時：相手ミーム1体を学習コピーし、そのミームの現在の攻撃力とHPをそのまま得る！" },
+  { id: "ur_god_prompt", pack: 6, name: "神プロンプト詠唱（呪文エンジニアリング）", type: "spell", era: "AI・テック", rarity: "UR", cost: 3, icon: "📜", desc: "味方ミーム1体の攻撃力+2＆無敵バリア＋1ドロー（場に「AI・テック」がいれば攻撃+4＆2ドロー）！" },
+  { id: "ur_agi_prototype", pack: 6, name: "汎用人工知能プロトタイプ（AGI-0）", type: "meme", era: "AI・テック", rarity: "UR", cost: 5, atk: 5, hp: 6, freshness: 4, icon: "⚛️", desc: "召喚時：自分の手札枚数ぶん味方全体の攻撃力を強化（手札3枚以上なら全員攻撃力+2＆1ドロー）！" },
+
+  // --- SR (5種) ---
+  { id: "sr_hallucination", pack: 6, name: "ハルシネーション（自信満々の大嘘）", type: "spell", era: "AI・テック", rarity: "SR", cost: 2, icon: "🌀", desc: "相手ミーム1体に4ダメージを与える（50%の確率で自分のメンタルにも2ダメージ）！" },
+  { id: "sr_spam_bot_factory", pack: 6, name: "自動生成スパムボット量産機", type: "meme", era: "AI・テック", rarity: "SR", cost: 3, atk: 2, hp: 3, freshness: 3, icon: "🏭", desc: "召喚時：自分の場に空きがあれば「コピーボット（ATK2/HP1/鮮度2）」を最大2体まで展開！" },
+  { id: "sr_ai_voice_cover", pack: 6, name: "AI音声カバー職人（故人・キャラ再現）", type: "meme", era: "AI・テック", rarity: "SR", cost: 3, atk: 3, hp: 3, freshness: 4, icon: "🎙️", desc: "召喚時：山札からスペルカードを1枚手札に加え、自分のギガを1回復する！" },
+  { id: "sr_blockchain_nft", pack: 6, name: "高額NFTサル画像（右クリック保存不可）", type: "meme", era: "AI・テック", rarity: "SR", cost: 4, atk: 4, hp: 4, freshness: 3, icon: "🐵", desc: "召喚時：自身に無敵バリアを付与し、相手の手札が4枚以上なら1枚ランダムに破棄させる！" },
+  { id: "sr_algorithm_ban", pack: 6, name: "AI自動モデレーション誤BAN", type: "spell", era: "AI・テック", rarity: "SR", cost: 2, icon: "⚖️", desc: "相手ミーム1体の無敵バリアを解除し、コスト3以下ならそのまま消滅させる！" },
+
+  // --- R (9種) ---
+  { id: "r_dolphin_assistant", pack: 6, name: "お前を消す方法（イルカの助手）", type: "spell", era: "AI・テック", rarity: "R", cost: 2, icon: "🐬", desc: "相手ミーム1体の鮮度を-2し、自分は山札から1枚ドローする！" },
+  { id: "r_vrchat_mute", pack: 6, name: "VRChatの無言勢（美少女アバター）", type: "meme", era: "AI・テック", rarity: "R", cost: 2, atk: 1, hp: 5, freshness: 4, icon: "🥽", desc: "召喚時：味方ミーム1体に無敵バリアを付与する高耐久サポーター。" },
+  { id: "r_crypto_crash", pack: 6, name: "仮想通貨の暴落（全財産溶けた男）", type: "spell", era: "AI・テック", rarity: "R", cost: 1, icon: "📉", desc: "自分の残りギガを全て消費し、消費したギガ×2のダメージを相手ミーム1体に与える（最低2ダメ）！" },
+  { id: "r_lora_finetune", pack: 6, name: "追加学習LoRAモデル適用", type: "spell", era: "AI・テック", rarity: "R", cost: 2, icon: "🧬", desc: "味方ミーム1体の攻撃力+2＆HP+2＆鮮度+1！" },
+  { id: "r_ai_vtuber", pack: 6, name: "24時間稼働AIライバー", type: "meme", era: "AI・テック", rarity: "R", cost: 2, atk: 2, hp: 3, freshness: 5, icon: "📡", desc: "鮮度5の永久機関。召喚時：自分のメンタルを2回復する。" },
+  { id: "r_copilot_coding", pack: 6, name: "AIコード補完（Tabキー連打エンジニア）", type: "spell", era: "AI・テック", rarity: "R", cost: 2, icon: "⌨️", desc: "山札から2枚ドローし、手札の「AI・テック」カードのコストを全て-1する！" },
+  { id: "r_robot_arm_fail", pack: 6, name: "ポンコツ二足歩行ロボット転倒", type: "meme", era: "AI・テック", rarity: "R", cost: 1, atk: 3, hp: 1, freshness: 2, icon: "🦾", desc: "コスト1で攻撃力3の特攻枠。召喚時：相手本体に1ダメージ！" },
+  { id: "r_metaverse_land", pack: 6, name: "過疎メタバースの高級土地", type: "spell", era: "AI・テック", rarity: "R", cost: 2, icon: "🌐", desc: "自分の最大ギガを+1し、味方全体のHPを2回復する！" },
+  { id: "r_deep_learning_loop", pack: 6, name: "過学習オーバーフィッティング", type: "spell", era: "AI・テック", rarity: "R", cost: 2, icon: "🔁", desc: "相手ミーム1体の攻撃力を半分（切り捨て）にし、鮮度を-1する！" },
+
+  // --- N (9種) ---
+  { id: "n_captcha_traffic", pack: 6, name: "信号機をすべて選択してください", type: "spell", era: "AI・テック", rarity: "N", cost: 1, icon: "🚦", desc: "相手ミーム1体の攻撃力を0にし、鮮度を-1する。" },
+  { id: "n_local_llm", pack: 6, name: "ローカルLLM構築勢（グラボ爆音）", type: "meme", era: "AI・テック", rarity: "N", cost: 1, atk: 2, hp: 2, freshness: 3, icon: "💻", desc: "コスパ優秀なAI・テックの基本ユニット。" },
+  { id: "n_ai_hands_6fingers", pack: 6, name: "指が6本あるAI生成イラスト", type: "meme", era: "AI・テック", rarity: "N", cost: 1, atk: 2, hp: 1, freshness: 2, icon: "🖐️", desc: "召喚時：相手ミーム1体に1ダメージを与える。" },
+  { id: "n_chatgpt_sorry", pack: 6, name: "「申し訳ありません、AI言語モデルとして…」", type: "spell", era: "AI・テック", rarity: "N", cost: 1, icon: "🙇‍♂️", desc: "相手ミーム1体の攻撃力を-2し、自分のメンタルを2回復する。" },
+  { id: "n_smart_speaker", pack: 6, name: "深夜に突然喋り出すスマートスピーカー", type: "meme", era: "AI・テック", rarity: "N", cost: 2, atk: 2, hp: 3, freshness: 3, icon: "🔊", desc: "召喚時：相手本体に1ダメージ＆1枚ドロー。" },
+  { id: "n_token_limit", pack: 6, name: "トークン上限到達（会話がリセット）", type: "spell", era: "AI・テック", rarity: "N", cost: 1, icon: "🧱", desc: "相手ミーム1体に2ダメージを与える。" },
+  { id: "n_copy_bot_token", pack: 6, name: "自動生成コピーボット", type: "meme", era: "AI・テック", rarity: "N", cost: 0, atk: 1, hp: 1, freshness: 2, icon: "🤖", desc: "コスト0で展開できる軽量AIボット。" },
+  { id: "n_gpu_fan_max", pack: 6, name: "冷却ファン全開（部屋がサウナ状態）", type: "spell", era: "AI・テック", rarity: "N", cost: 1, icon: "🌀", desc: "味方ミーム1体の攻撃力+2＆鮮度-1。" },
+  { id: "n_prompt_typo", pack: 6, name: "プロンプトの誤字で謎生物爆誕", type: "spell", era: "AI・テック", rarity: "N", cost: 1, icon: "🎲", desc: "味方ミーム1体のHP+3＆攻撃力+1。" },
+
+  // ================= 第7弾：都市伝説・SCP・ネット怪談＆アナログホラー編（pack: 7 / 全34種） =================
+  // --- GOD (2種) ---
+  { id: "god_redacted_entity", pack: 7, name: "ネットの深淵・データ削除済み（[REDACTED]）", type: "meme", era: "都市伝説", rarity: "GOD", cost: 8, atk: 9, hp: 9, freshness: 5, icon: "👁️‍🗨️", desc: "【神降臨】召喚時：相手の手札2枚と場のミーム最大2体を次元消滅（破壊時効果無効）させ、自身に無敵バリア付与！" },
+  { id: "god_kisaragi_station", pack: 7, name: "きさらぎ駅終着点（異界行き最終電車）", type: "spell", era: "都市伝説", rarity: "GOD", cost: 6, icon: "🚉", desc: "【神構文】お互いの手札を全て山札に戻してシャッフルし、相手盤面を全消滅＋自分は3枚ドロー＋相手本体に4ダメージ！" },
+
+  // --- トレンドカード（3種） ---
+  { id: "trend_midnight_stream", pack: 7, name: "【トレンド】深夜2時の心霊生配信", type: "trend", era: "都市伝説", rarity: "SR", cost: 2, icon: "🕯️", desc: "【トレンド】場にある間、お互いのターン開始時に場のランダムなミーム1体の鮮度を-1し、自分の「都市伝説」ミームの攻撃力+2！" },
+  { id: "trend_liminal_space", pack: 7, name: "【トレンド】リミナルスペース（既視感の迷宮）", type: "trend", era: "都市伝説", rarity: "SR", cost: 2, icon: "🚪", desc: "【トレンド】場にある間、お互いのミームは召喚したターンに攻撃できず、毎ターン終了時に自分のメンタルを1回復！" },
+  { id: "trend_chain_mail", pack: 7, name: "【トレンド】不幸の手紙拡散チェーン", type: "trend", era: "都市伝説", rarity: "R", cost: 2, icon: "✉️", desc: "【トレンド】場にある間、お互いのターン開始時に手札が3枚以上あるプレイヤーはメンタルに1ダメージを受ける！" },
+
+  // --- 伏せ構文（3種） ---
+  { id: "trap_cursed_url", pack: 7, name: "【伏せ】見てはいけないURL（ブラクラ踏んだ）", type: "trap", era: "都市伝説", rarity: "UR", cost: 2, icon: "🔗", desc: "【伏せ構文】相手が構文（スペル）を発動した時に自動発動！その効果を無効化し、相手の手札を1枚ランダムに消滅させる！" },
+  { id: "trap_mary_phone", pack: 7, name: "【伏せ】メリーさんの電話（今あなたの後ろにいるの）", type: "trap", era: "都市伝説", rarity: "SR", cost: 2, icon: "📞", desc: "【伏せ構文】相手ミームが直接攻撃してきた時に自動発動！攻撃を無効化し、その攻撃ミームを消滅させ相手本体に2ダメージ！" },
+  { id: "trap_cognitohazard", pack: 7, name: "【伏せ】認識災害ミーム（記憶処理クラスA）", type: "trap", era: "都市伝説", rarity: "R", cost: 1, icon: "🌀", desc: "【伏せ構文】相手がミームを召喚した時に自動発動！そのミームの鮮度を1にし、攻撃力を-2する！" },
+
+  // --- UR (3種) ---
+  { id: "ur_scp_173_statue", pack: 7, name: "瞬き厳禁の彫刻（絶対に目を離すな）", type: "meme", era: "都市伝説", rarity: "UR", cost: 4, atk: 5, hp: 4, freshness: 4, icon: "🗿", desc: "召喚時：相手の場のミーム1体を行動不能（次ターン攻撃不可）にし、自身に無敵バリアを付与！" },
+  { id: "ur_backrooms_noclip", pack: 7, name: "裏部屋への壁抜け（Backrooms Level 0）", type: "spell", era: "都市伝説", rarity: "UR", cost: 3, icon: "🟨", desc: "相手ミーム1体を異次元へ追放消滅させ、自分の山札から「都市伝説」カードを1枚手札に加える！" },
+  { id: "ur_analog_horror_tape", pack: 7, name: "呪いのVHSテープ（視聴後7日で…）", type: "meme", era: "都市伝説", rarity: "UR", cost: 5, atk: 4, hp: 6, freshness: 5, icon: "📼", desc: "召喚時：相手場の全ミームの鮮度を-2し、鮮度0以下で消滅した数×2ダメージを相手本体に与える！" },
+
+  // --- SR (5種) ---
+  { id: "sr_eight_feet_tall", pack: 7, name: "八尺様（ぽぽぽ…の怪異）", type: "meme", era: "都市伝説", rarity: "SR", cost: 4, atk: 4, hp: 5, freshness: 4, icon: "👒", desc: "召喚時：コスト3以下の相手ミーム1体を連れ去り消滅させ、自分のメンタルを2回復する！" },
+  { id: "sr_kuchisake_onna", pack: 7, name: "口裂け女（ワタシ、キレイ？）", type: "meme", era: "都市伝説", rarity: "SR", cost: 3, atk: 4, hp: 3, freshness: 3, icon: "😷", desc: "召喚時：相手ミーム1体の攻撃力を半分にするか、相手本体に2ダメージを与える（相手場のミーム優先）！" },
+  { id: "sr_scp_096_shyguy", pack: 7, name: "顔を見てはいけない男（絶叫追跡者）", type: "meme", era: "都市伝説", rarity: "SR", cost: 4, atk: 6, hp: 3, freshness: 3, icon: "😱", desc: "召喚時：相手ミーム1体に3ダメージを与え、そのミームを倒したら自分の攻撃力+2＆1枚ドロー！" },
+  { id: "sr_amnesia_agent", pack: 7, name: "財団の記憶処理エージェント", type: "spell", era: "都市伝説", rarity: "SR", cost: 2, icon: "🕶️", desc: "相手ミーム1体のバフ・無敵バリアを全て消去して初期値（ATK2/HP2）に戻し、自分は1枚ドロー！" },
+  { id: "sr_kunekune", pack: 7, name: "田んぼのくねくね（正体を見たら狂気）", type: "spell", era: "都市伝説", rarity: "SR", cost: 2, icon: "〰️", desc: "相手の手札を1枚ランダムに破棄し、相手ミーム1体の攻撃力-2＆鮮度-1！" },
+
+  // --- R (9種) ---
+  { id: "r_kokkuri_san", pack: 7, name: "こっくりさん（10円玉が勝手に動く）", type: "spell", era: "都市伝説", rarity: "R", cost: 2, icon: "🪙", desc: "山札の上から2枚ドローし、自分のメンタルに1ダメージ受ける（禁断の予言）。" },
+  { id: "r_doppelganger", pack: 7, name: "ドッペルゲンガー（もう一人の自分）", type: "meme", era: "都市伝説", rarity: "R", cost: 3, atk: 2, hp: 3, freshness: 3, icon: "👥", desc: "召喚時：自分の場の他の味方ミーム1体と同じ攻撃力・HPに変化する！" },
+  { id: "r_red_room_popup", pack: 7, name: "赤い部屋のポップアップ（あなたは好きですか？）", type: "spell", era: "都市伝説", rarity: "R", cost: 2, icon: "🟥", desc: "相手ミーム1体に3ダメージを与え、相手の手札が4枚以上なら相手本体にも2ダメージ！" },
+  { id: "r_jinmenken", pack: 7, name: "高速道路の人面犬（ほっといてくれ）", type: "meme", era: "都市伝説", rarity: "R", cost: 2, atk: 3, hp: 2, freshness: 4, icon: "🐕", desc: "コスト2・攻撃力3の高速アタッカー。召喚時：山札から1枚ドローする。" },
+  { id: "r_tinfoil_hat", pack: 7, name: "アルミホイル帽子の陰謀論者", type: "meme", era: "都市伝説", rarity: "R", cost: 2, atk: 1, hp: 5, freshness: 4, icon: "🛸", desc: "召喚時：自身に無敵バリアを付与し、相手の伏せ構文を1枚ランダムに破壊する！" },
+  { id: "r_cursed_doll", pack: 7, name: "髪が伸びる日本人形（捨てても戻る）", type: "meme", era: "都市伝説", rarity: "R", cost: 2, atk: 2, hp: 3, freshness: 5, icon: "🎎", desc: "鮮度5の執念ユニット。召喚時：相手ミーム1体の鮮度を-1し自分のメンタル1回復。" },
+  { id: "r_404_ghost_page", pack: 7, name: "存在しないはずの404アーカイブ", type: "spell", era: "都市伝説", rarity: "R", cost: 1, icon: "🕸️", desc: "自分のギガを+1回復し、山札から1枚ドローする。" },
+  { id: "r_sleep_paralysis", pack: 7, name: "金縛りの黒い影（ベッドの足元）", type: "spell", era: "都市伝説", rarity: "R", cost: 2, icon: "👤", desc: "相手ミーム1体を行動不能にし、攻撃力を-2する！" },
+  { id: "r_ufo_abduction", pack: 7, name: "キャトルミューティレーション（UFO誘拐）", type: "spell", era: "都市伝説", rarity: "R", cost: 2, icon: "🛸", desc: "相手ミーム1体のHPを1にし、自分の「都市伝説」ミーム全体の攻撃力+1！" },
+
+  // --- N (9種) ---
+  { id: "n_hanako_san", pack: 7, name: "トイレの花子さん（3番目の個室）", type: "meme", era: "都市伝説", rarity: "N", cost: 1, atk: 2, hp: 2, freshness: 3, icon: "🚪", desc: "召喚時：相手本体に1ダメージを与える基本怪異ユニット。" },
+  { id: "n_teke_teke", pack: 7, name: "テケテケ（猛スピード追跡）", type: "meme", era: "都市伝説", rarity: "N", cost: 1, atk: 3, hp: 1, freshness: 2, icon: "💨", desc: "コスト1で攻撃力3の速攻怪談ミーム。" },
+  { id: "n_two_am_knock", pack: 7, name: "深夜のドアノック音（誰もいない）", type: "spell", era: "都市伝説", rarity: "N", cost: 1, icon: "✊", desc: "相手ミーム1体の攻撃力を-2し、鮮度を-1する。" },
+  { id: "n_cursed_chain", pack: 7, name: "「この投稿を回さないと…」コピペ", type: "spell", era: "都市伝説", rarity: "N", cost: 1, icon: "📲", desc: "相手本体に2ダメージを与え、自分のメンタル1回復。" },
+  { id: "n_mirror_444", pack: 7, name: "午前4時44分の合わせ鏡", type: "spell", era: "都市伝説", rarity: "N", cost: 1, icon: "🪞", desc: "味方ミーム1体の攻撃力+2＆鮮度-1。" },
+  { id: "n_shadow_person", pack: 7, name: "視界の端に映る黒い人影", type: "meme", era: "都市伝説", rarity: "N", cost: 1, atk: 1, hp: 3, freshness: 3, icon: "🖤", desc: "召喚時：自分のメンタルを2回復する。" },
+  { id: "n_static_tv", pack: 7, name: "砂嵐の深夜テレビ画面", type: "meme", era: "都市伝説", rarity: "N", cost: 2, atk: 2, hp: 3, freshness: 3, icon: "📺", desc: "召喚時：1枚ドローする安定の怪談ユニット。" },
+  { id: "n_red_mantle", pack: 7, name: "赤マント青マントの選択", type: "spell", era: "都市伝説", rarity: "N", cost: 1, icon: "🧣", desc: "相手ミーム1体に2ダメージを与える。" },
+  { id: "n_ghost_photo", pack: 7, name: "心霊写真の白い手（肩に誰かいる）", type: "spell", era: "都市伝説", rarity: "N", cost: 1, icon: "📷", desc: "味方ミーム1体のHP+3＆攻撃力+1。" },
+
+  // ================= 100連勝サバイバル限定報酬カード（pack: 0 / 非売品・10連勝ごと獲得） =================
+  { id: "streak_10_scout", pack: 0, isStreakReward: true, streakReq: 10, name: "【連勝10】深夜のネット巡回警備員", type: "meme", era: "現代SNS", rarity: "R", cost: 2, atk: 3, hp: 3, freshness: 4, icon: "🔦", desc: "【10連勝限定】召喚時：山札から1枚ドローし、自分のメンタルを2回復する。" },
+  { id: "streak_20_firewall", pack: 0, isStreakReward: true, streakReq: 20, name: "【連勝20】鉄壁のメンタルシールド", type: "spell", era: "現代SNS", rarity: "R", cost: 1, icon: "🛡️", desc: "【20連勝限定】味方ミーム1体に無敵バリアを付与し、自分のメンタルを3回復＆1枚ドロー！" },
+  { id: "streak_30_debater", pack: 0, isStreakReward: true, streakReq: 30, name: "【連勝30】無敗のレスバ百戦錬磨", type: "meme", era: "現代SNS", rarity: "SR", cost: 3, atk: 4, hp: 4, freshness: 4, icon: "🗣️", desc: "【30連勝限定】召喚時：相手ミーム1体の攻撃力を0にし、自分のギガを+1回復する！" },
+  { id: "streak_40_reload", pack: 0, isStreakReward: true, streakReq: 40, name: "【連勝40】神速F5リロード戦術", type: "spell", era: "現代SNS", rarity: "SR", cost: 2, icon: "🔄", desc: "【40連勝限定】自分の手札を全て山札に戻してシャッフルし、4枚ドロー＋メンタル2回復！" },
+  { id: "streak_50_gatekeeper", pack: 0, isStreakReward: true, streakReq: 50, name: "【連勝50】50連勝の深淵ゲートキーパー", type: "meme", era: "カオス", rarity: "UR", cost: 5, atk: 6, hp: 6, freshness: 5, icon: "⛩️", desc: "【50連勝限定】召喚時：相手場のミーム1体を消滅させ、味方全体の攻撃力+2＆メンタル3回復！" },
+  { id: "streak_60_counter", pack: 0, isStreakReward: true, streakReq: 60, name: "【連勝60】完全論破カウンター構文", type: "trap", era: "現代SNS", rarity: "UR", cost: 2, icon: "⚡", desc: "【60連勝限定・伏せ構文】相手がミームを召喚した時に自動発動！そのミームを消滅させ相手本体に3ダメージ！" },
+  { id: "streak_70_miracle", pack: 0, isStreakReward: true, streakReq: 70, name: "【連勝70】起死回生の逆転バズ砲", type: "spell", era: "現代SNS", rarity: "UR", cost: 4, icon: "☄️", desc: "【70連勝限定】相手場の全ミームに4ダメージを与え、自分のメンタルを5回復＆2枚ドロー！" },
+  { id: "streak_80_emperor", pack: 0, isStreakReward: true, streakReq: 80, name: "【連勝80】電脳帝国の覇王・オーバーロード", type: "meme", era: "AI・テック", rarity: "GOD", cost: 7, atk: 8, hp: 8, freshness: 5, icon: "👑", desc: "【80連勝限定・神降臨】召喚時：相手場の全ミームの無敵バリアを剥がして5ダメージ＋自身に無敵バリア＆即攻撃！" },
+  { id: "streak_90_chronos", pack: 0, isStreakReward: true, streakReq: 90, name: "【連勝90】時空歪曲のネットクロノス", type: "spell", era: "カオス", rarity: "GOD", cost: 6, icon: "⏳", desc: "【90連勝限定・神構文】相手の手札を2枚消滅＋相手場のミーム2体を消滅＋自分のメンタルを6回復＆ギガ全回復！" },
+  { id: "streak_100_absolute", pack: 0, isStreakReward: true, streakReq: 100, name: "【100連勝制覇】インターネットの絶対神", type: "meme", era: "運営", rarity: "GOD", cost: 8, atk: 12, hp: 12, freshness: 9, icon: "🌌", desc: "【100連勝完全制覇の証・神降臨】召喚時：相手盤面＆伏せ構文を全消滅＋相手本体に5ダメージ＋自身に無敵バリア＆即攻撃！" }
 
 ];
 
@@ -3511,6 +3787,53 @@ const RENTAL_DECKS = {
       "trap_block_report","trap_block_report","trap_gyotaku","trap_gyotaku","trap_airp_police","trap_enjo_counter",
       "trap_surinuke","sr_apology_gems","sr_apology_gems","sr_login_only","sr_login_only","sr_surinuke_bakushi",
       "ur_single_pull_god","ur_stamina_stone","ur_whale_emperor","god_jinken_chara"
+    ]
+  }
+,
+  rental_ai_tech: {
+    label: "レンタル：第6弾AI・シンギュラリティ学習デッキ（40枚）",
+    ids: [
+      "n_local_llm","n_local_llm","n_ai_hands_6fingers","n_ai_hands_6fingers","n_captcha_traffic","n_captcha_traffic",
+      "n_chatgpt_sorry","n_chatgpt_sorry","n_smart_speaker","n_smart_speaker","n_token_limit","n_token_limit",
+      "n_copy_bot_token","n_copy_bot_token","n_prompt_typo","n_prompt_typo",
+      "r_dolphin_assistant","r_dolphin_assistant","r_vrchat_mute","r_vrchat_mute","r_lora_finetune","r_lora_finetune",
+      "r_ai_vtuber","r_ai_vtuber","r_copilot_coding","r_copilot_coding","r_robot_arm_fail","r_robot_arm_fail",
+      "trend_ai_art_war","trend_gpu_shortage","trap_captcha_robot","trap_prompt_injection","trap_copyright_ai",
+      "sr_hallucination","sr_spam_bot_factory","sr_ai_voice_cover","sr_blockchain_nft",
+      "ur_deepfake_master","ur_god_prompt","god_singularity"
+    ]
+  },
+  rental_urban_legend: {
+    label: "レンタル：第7弾・都市伝説＆SCP怪異デッキ（40枚）",
+    ids: [
+      "n_hanako_san","n_hanako_san","n_teke_teke","n_teke_teke","n_two_am_knock","n_two_am_knock",
+      "n_cursed_chain","n_cursed_chain","n_shadow_person","n_shadow_person","n_static_tv","n_static_tv",
+      "n_red_mantle","n_red_mantle","n_ghost_photo","n_ghost_photo",
+      "r_kokkuri_san","r_kokkuri_san","r_doppelganger","r_doppelganger","r_red_room_popup","r_red_room_popup",
+      "r_jinmenken","r_jinmenken","r_tinfoil_hat","r_tinfoil_hat","r_cursed_doll","r_cursed_doll",
+      "trend_midnight_stream","trend_liminal_space","trap_cursed_url","trap_mary_phone","trap_cognitohazard",
+      "sr_eight_feet_tall","sr_kuchisake_onna","sr_scp_096_shyguy","sr_amnesia_agent",
+      "ur_scp_173_statue","ur_analog_horror_tape","god_redacted_entity"
+    ]
+  },
+  rental_admin: {
+    label: "🔰 【ADMIN】全カード運営専用デバッグデッキ（40枚）",
+    isAdminSecret: true,
+    ids: [
+      "admin_ban_hammer","admin_ban_hammer","admin_ban_hammer",
+      "admin_god_dev","admin_god_dev","admin_god_dev",
+      "admin_debug_mode","admin_debug_mode","admin_debug_mode",
+      "admin_one_shot_kill","admin_one_shot_kill","admin_one_shot_kill",
+      "admin_rollback","admin_rollback","admin_rollback",
+      "admin_infinite_giga","admin_infinite_giga","admin_infinite_giga",
+      "admin_root_sentinel","admin_root_sentinel","admin_root_sentinel",
+      "admin_sysop_dragon","admin_sysop_dragon","admin_sysop_dragon",
+      "admin_patch_buff","admin_patch_buff","admin_patch_buff",
+      "admin_account_seize","admin_account_seize","admin_account_seize",
+      "admin_god_bot","admin_god_bot","admin_god_bot",
+      "admin_firewall_trap","admin_firewall_trap","admin_firewall_trap",
+      "admin_counter_ban_trap","admin_counter_ban_trap",
+      "admin_maintenance_trend","admin_maintenance_trend"
     ]
   }
 };
@@ -3681,6 +4004,71 @@ const CPU_BOSSES = {
       "god_jinken_chara","god_jinken_chara","god_sashu_notice"
     ]
   },
+  omega_ai: {
+    id: "omega_ai",
+    name: "超知能AI・オメガ（完全学習シンギュラリティ）",
+    difficulty: "★★★ 上級",
+    reward: 900,
+    startHp: 30,
+    introQuote: "「全人類のネットミームを学習完了。君の戦術は0.003秒で解析済みだ。」",
+    winQuote: "「予測不能な人間のカオス…これが『バズ』の正体か…システムシャットダウン…」",
+    passiveDesc: "【ボス特性】ディープラーニング：ターン開始時、味方AI・テック1体の攻撃力をプレイヤー場の最大攻撃力と同じにする",
+    deckLabel: "第6弾・超知能AI＆プロンプト罠デッキ",
+    ids: [
+      "n_local_llm","n_local_llm","n_ai_hands_6fingers","n_ai_hands_6fingers","n_captcha_traffic","n_captcha_traffic",
+      "n_chatgpt_sorry","n_chatgpt_sorry","n_smart_speaker","n_smart_speaker","n_token_limit","n_token_limit",
+      "r_dolphin_assistant","r_dolphin_assistant","r_vrchat_mute","r_vrchat_mute","r_lora_finetune","r_lora_finetune",
+      "r_ai_vtuber","r_ai_vtuber","r_copilot_coding","r_copilot_coding","r_robot_arm_fail","r_robot_arm_fail",
+      "trend_ai_art_war","trend_deepfake_chaos","trap_captcha_robot","trap_prompt_injection","trap_copyright_ai",
+      "sr_hallucination","sr_spam_bot_factory","sr_ai_voice_cover","sr_blockchain_nft","sr_algorithm_ban",
+      "ur_deepfake_master","ur_god_prompt","ur_agi_prototype",
+      "god_singularity","god_singularity","god_unplug_server"
+    ]
+  },
+  scp_director: {
+    id: "scp_director",
+    name: "O5評議会・機密管理官（[REDACTED]収容違反）",
+    difficulty: "★★★ 上級",
+    reward: 950,
+    startHp: 30,
+    introQuote: "「警告：収容レベルKeterのネット怪談が脱走した。記憶処理の準備を。」",
+    winQuote: "「データ削除済み……この対戦記録は財団データベースから抹消された……」",
+    passiveDesc: "【ボス特性】認識災害フィールド：ターン開始時、プレイヤーのミーム1体の鮮度-1＆味方都市伝説1体の攻撃+1",
+    deckLabel: "第7弾・都市伝説＆SCP収容違反デッキ",
+    ids: [
+      "n_hanako_san","n_hanako_san","n_teke_teke","n_teke_teke","n_two_am_knock","n_two_am_knock",
+      "n_cursed_chain","n_cursed_chain","n_shadow_person","n_shadow_person","n_static_tv","n_static_tv",
+      "r_kokkuri_san","r_kokkuri_san","r_doppelganger","r_doppelganger","r_red_room_popup","r_red_room_popup",
+      "r_jinmenken","r_jinmenken","r_tinfoil_hat","r_tinfoil_hat","r_cursed_doll","r_cursed_doll",
+      "trend_midnight_stream","trend_liminal_space","trap_cursed_url","trap_mary_phone","trap_cognitohazard",
+      "sr_eight_feet_tall","sr_kuchisake_onna","sr_scp_096_shyguy","sr_amnesia_agent","sr_kunekune",
+      "ur_scp_173_statue","ur_backrooms_noclip","ur_analog_horror_tape",
+      "god_redacted_entity","god_redacted_entity","god_kisaragi_station"
+    ]
+  },
+  streak_overlord: {
+    id: "streak_overlord",
+    isStreakOnly: true,
+    name: "【100戦目・最終試練】インターネットの絶対支配者",
+    difficulty: "★★★★★ 極限",
+    reward: 3000,
+    startHp: 35,
+    introQuote: "「99連勝を突破したか…だがここが終着点だ。全ネットの総力を以て貴様を消去する！」",
+    winQuote: "「バカな…100連勝を達成するとは…お前こそが真のインターネットの絶対神だ…！」",
+    passiveDesc: "【最終試練】絶対領域：ターン開始時、自分のメンタル+1回復＆味方1体の攻撃力+2",
+    deckLabel: "100戦目専用・神話＆連勝限定オールスターデッキ",
+    ids: [
+      "streak_10_scout","streak_10_scout","streak_20_firewall","streak_20_firewall",
+      "streak_30_debater","streak_30_debater","streak_40_reload","streak_40_reload",
+      "streak_50_gatekeeper","streak_60_counter","streak_60_counter","streak_70_miracle",
+      "streak_80_emperor","streak_90_chronos","streak_100_absolute",
+      "god_redacted_entity","god_singularity","god_rta_runner","god_yaju_beast","god_saba_ochi",
+      "ur_scp_173_statue","ur_deepfake_master","ur_pro_gamer","ur_gacha_tenjo","ur_mukatsuku_cat",
+      "sr_eight_feet_tall","sr_hallucination","sr_ronpa_king","sr_hikakin_mania","sr_cancel_culture",
+      "r_kokkuri_san","r_jinmenken","r_ai_vtuber","r_dolphin_assistant","r_saba_kyouka",
+      "trap_cursed_url","trap_mary_phone","trend_midnight_stream","n_hanako_san","n_teke_teke"
+    ]
+  },
   god_admin: {
     id: "god_admin",
     name: "【裏ボス】インターネット運営・神（GOD3種降臨）",
@@ -3704,6 +4092,74 @@ const CPU_BOSSES = {
 
 
 const FUSION_RECIPES = [
+  {
+    id: "fusion_keter_containment_breach",
+    materials: ["ur_scp_173_statue", "sr_scp_096_shyguy"],
+    result: {
+      id: "fused_keter_anomaly",
+      name: "【合体】Keterクラス複合収容違反",
+      type: "meme",
+      era: "都市伝説",
+      rarity: "UR",
+      cost: 0,
+      atk: 8,
+      hp: 7,
+      freshness: 5,
+      icon: "☣️",
+      desc: "【合体進化】瞬き厳禁の彫刻×顔を見てはいけない男！即攻撃＆無敵バリア＆相手ミーム1体消滅＆相手本体に2ダメージ！"
+    }
+  },
+  {
+    id: "fusion_midnight_urban_legend",
+    materials: ["sr_eight_feet_tall", "n_hanako_san"],
+    result: {
+      id: "fused_nightmare_queen",
+      name: "【合体】令和の都市伝説・怪異の女王",
+      type: "meme",
+      era: "都市伝説",
+      rarity: "SR",
+      cost: 0,
+      atk: 6,
+      hp: 6,
+      freshness: 5,
+      icon: "👻",
+      desc: "【合体進化】八尺様×トイレの花子さん！即攻撃＆相手全ミームの鮮度-1＆メンタル4回復＆1枚ドロー！"
+    }
+  },
+  {
+    id: "fusion_ai_swarm",
+    materials: ["sr_spam_bot_factory", "n_local_llm"],
+    result: {
+      id: "fused_autonomous_swarm",
+      name: "【合体】自律型AIエージェント群",
+      type: "meme",
+      era: "AI・テック",
+      rarity: "UR",
+      cost: 0,
+      atk: 6,
+      hp: 7,
+      freshness: 5,
+      icon: "🤖",
+      desc: "【合体進化】スパムボット量産機×ローカルLLM！即攻撃＆無敵バリア＆相手全体に2ダメージ＆2枚ドロー！"
+    }
+  },
+  {
+    id: "fusion_metaverse_overlord",
+    materials: ["r_vrchat_mute", "ur_deepfake_master"],
+    result: {
+      id: "fused_metaverse_god",
+      name: "【合体】メタバースの支配者（完全受肉）",
+      type: "meme",
+      era: "AI・テック",
+      rarity: "UR",
+      cost: 0,
+      atk: 8,
+      hp: 8,
+      freshness: 5,
+      icon: "👑",
+      desc: "【合体進化】VRChatの無言勢×ディープフェイク職人！即攻撃＆味方全体攻撃+2＆メンタル5回復！"
+    }
+  },
   {
     id: "fusion_soshage_god_account",
     materials: ["r_reroll_loop", "r_daily_mission"],
@@ -3944,14 +4400,33 @@ const FUSION_RECIPES = [
   }
 ];
 
-const APP_VERSION = "v3.0";
+const APP_VERSION = "v3.9";
 
 const UPDATE_LOGS = [
   {
-    version: "v3.0",
+    version: "v3.2",
     date: "最新アップデート",
-    title: "📱 第5弾『VOL.5 スマホ・ソシャゲ＆SNSバズ編』＋新システム『📈 トレンド』『🪤 伏せ構文』実装！",
+    title: "👑 BPショップに『100万BP限定・伝説のカード』実装！",
     isLatest: true,
+    items: [
+      { tag: "ショップ限定", color: "#ffd32a", text: "バズポイントショップに新タブ『👑 伝説のカード』を追加！1,000,000 BPで購入できる究極のGODカード『【伝説】インターネットの創世神（アダム＆イヴ・オブ・ミーム）』を実装しました（パック排出なし・最大3枚まで購入してデッキ編成可能）。" }
+    ]
+  },
+  {
+    version: "v3.1",
+    date: "過去アップデート",
+    title: "🤖 第6弾『VOL.6 AI・テクノロジー＆未来インターネット編（全34種）』実装＆第5弾伏せカードバランス調整！",
+    isLatest: false,
+    items: [
+      { tag: "第6弾パック", color: "#00d2ff", text: "新パック『🤖 VOL.6 AI & TECH（全34種）』登場！『シンギュラリティ到達』『サーバー物理破壊』『ディープフェイク職人』や新合体2種・新ボス『超知能AI・オメガ』を追加！" },
+      { tag: "バランス調整", color: "#ff9f43", text: "第5弾の伏せ構文『🚫 ブロック＆通報』をナーフ調整（直接攻撃を無効化＋攻撃ミームの攻撃力-2＆鮮度-1に変更、即破壊を廃止）。" }
+    ]
+  },
+  {
+    version: "v3.0",
+    date: "過去アップデート",
+    title: "📱 第5弾『VOL.5 スマホ・ソシャゲ＆SNSバズ編』＋新システム『📈 トレンド』『🪤 伏せ構文』実装！",
+    isLatest: false,
     items: [
       { tag: "第5弾パック", color: "#ff6b9d", text: "新パック『📱 VOL.5 SOSHAGE（全34種）』登場！GOD2種・新合体レシピ2種・新レンタルデッキ・新ボス『廃課金ランカー』を追加！" },
       { tag: "トレンド(場魔法)", color: "#ffd32a", text: "盤面全体のルールを書き換える『【トレンド】』カード5種を実装！『大炎上トレンド』『通信制限』『おすすめ欄バグ』等で戦況を一変！" },
@@ -4147,6 +4622,46 @@ const UPDATE_LOGS = [
 
 </script>
   <script>
+// 全カード共通：オリジナルのネットミーム風カードアートを生成
+// 外部画像に依存しないSVGなので、GitHub Pages・スマホ・オフライン環境でも表示できます。
+window.getCardMemeArt = function(card) {
+  if (!card) return "";
+  var name = String(card.name || "UNKNOWN");
+  var icon = String(card.icon || "🌐");
+  var era = String(card.era || "INTERNET");
+  var rarity = String(card.rarity || "N");
+  function esc(value) {
+    return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/\"/g, "&quot;").replace(/'/g, "&apos;");
+  }
+  var palette = ["#ff4d6d", "#7b61ff", "#00b8d9", "#ff9f1c", "#00a878", "#d946ef"];
+  var hash = 0;
+  for (var i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
+  var c1 = palette[hash % palette.length];
+  var c2 = palette[(hash + 3) % palette.length];
+  var labelSize = name.length > 18 ? 29 : (name.length > 11 ? 36 : 44);
+  var rarityText = rarity === "GOD" ? "LEGENDARY MEME" : (rarity === "UR" ? "ULTRA VIRAL" : "INTERNET MOMENT");
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">' +
+    '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/></linearGradient>' +
+    '<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.5" fill="#fff" opacity=".28"/></pattern>' +
+    '<filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter></defs>' +
+    '<rect width="640" height="420" rx="24" fill="#111322"/><rect x="10" y="10" width="620" height="400" rx="20" fill="url(#bg)"/>' +
+    '<rect x="10" y="10" width="620" height="400" rx="20" fill="url(#dots)"/>' +
+    '<path d="M-30 330 L220 80 L300 80 L50 410Z" fill="#fff" opacity=".10"/><path d="M430 10 L650 230 L650 300 L360 10Z" fill="#fff" opacity=".10"/>' +
+    '<rect x="30" y="28" width="580" height="48" rx="12" fill="#10101b" opacity=".84"/>' +
+    '<text x="50" y="60" fill="#fff" font-size="23" font-weight="900" font-family="sans-serif" letter-spacing="3">' + esc(era.toUpperCase().slice(0, 22)) + '</text>' +
+    '<text x="590" y="60" text-anchor="end" fill="#ffe66d" font-size="19" font-weight="900" font-family="sans-serif">' + esc(rarityText) + '</text>' +
+    '<ellipse cx="320" cy="238" rx="142" ry="116" fill="#000" opacity=".32" filter="url(#shadow)"/>' +
+    '<path d="M185 205 L235 112 L320 142 L405 112 L455 205 L420 320 L320 350 L220 320Z" fill="#fff" opacity=".92" stroke="#171725" stroke-width="10" stroke-linejoin="round"/>' +
+    '<text x="320" y="284" text-anchor="middle" font-size="142" font-family="sans-serif">' + esc(icon) + '</text>' +
+    '<g transform="rotate(-7 320 365)"><rect x="58" y="335" width="524" height="66" rx="13" fill="#fff" stroke="#151521" stroke-width="8"/><text x="320" y="379" text-anchor="middle" fill="#151521" font-size="' + labelSize + '" font-weight="1000" font-family="sans-serif">' + esc(name.slice(0, 27)) + '</text></g>' +
+    '<path d="M535 92 L550 112 L574 108 L562 130 L573 151 L548 145 L531 163 L530 138 L508 126 L532 119Z" fill="#ffe66d" stroke="#151521" stroke-width="5"/>' +
+    '</svg>';
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+};
+
+  </script>
+  <script>
 // effects.js - カードの召喚時効果・スペル効果のロジック（v2.9 単体対象指定対応）
 
 window.CardEffects = {
@@ -4173,13 +4688,23 @@ window.CardEffects = {
       "uso_da", "jikai_yokoku", "op_skip", "sr_rage_quit", "r_patch_nerf",
       "r_loading_99", "n_fps_drop", "n_fall_damage",
       "sr_surinuke_bakushi", "sr_shadowban", "r_badge_999",
-      "n_storage_full", "n_battery_1pct", "n_wifi_lost"
+      "n_storage_full", "n_battery_1pct", "n_wifi_lost",
+      "ur_deepfake_master", "sr_hallucination", "sr_algorithm_ban",
+      "r_dolphin_assistant", "r_crypto_crash", "r_deep_learning_loop",
+      "n_captcha_traffic", "n_ai_hands_6fingers", "n_chatgpt_sorry", "n_token_limit",
+      "ur_scp_173_statue", "ur_backrooms_noclip", "sr_kuchisake_onna", "sr_scp_096_shyguy",
+      "sr_amnesia_agent", "sr_kunekune", "r_red_room_popup", "r_cursed_doll",
+      "r_sleep_paralysis", "r_ufo_abduction", "n_two_am_knock", "n_red_mantle",
+      "streak_30_debater", "streak_50_gatekeeper"
     ];
     if (oppAnyIds.indexOf(id) !== -1) {
       return [{ side: "opp", label: "効果を与える相手ミーム" }];
     }
 
     // 相手ミーム1体（条件付きメタ・コスト制限）
+    if (id === "sr_eight_feet_tall") {
+      return [{ side: "opp", filter: function(m) { return (m.cost || 0) <= 3; }, label: "連れ去るコスト3以下の相手ミーム" }];
+    }
     if (id === "meta_anime_critic") {
       return [{ side: "opp", filter: function(m) { return m.era === "アニメ"; }, label: "消滅させる相手の「アニメ」ミーム" }];
     }
@@ -4233,7 +4758,10 @@ window.CardEffects = {
       "tsundere", "to_be_continued", "ikari_no_super",
       "sr_speedrun_chart", "r_hitbox_bug", "r_double_jump",
       "n_wooden_sword", "n_easter_egg", "n_respawn_point",
-      "ur_stamina_stone", "r_oshi_kantotsu", "n_login_bonus"
+      "ur_stamina_stone", "r_oshi_kantotsu", "n_login_bonus",
+      "ur_god_prompt", "r_vrchat_mute", "r_lora_finetune", "n_gpu_fan_max", "n_prompt_typo",
+      "r_doppelganger", "n_mirror_444", "n_ghost_photo",
+      "streak_20_firewall"
     ];
     if (selfAnyIds.indexOf(id) !== -1) {
       return [{ side: "self", label: "効果を与える味方ミーム" }];
@@ -4470,6 +4998,18 @@ window.CardEffects = {
     } else if (card.id === "n_lootbox") {
       ctx.drawCard(who);
       ctx.log("🧰 光る宝箱（中身はゴミ）！1枚ドロー！");
+    } else if (card.id === "admin_root_sentinel") {
+      self.field.forEach(function(m) { m.shield = true; m.atk += 20; });
+      ctx.log("🛡️ 【ADMIN降臨】ルート権限ガーディアン！味方全体に無敵バリア＆攻撃力+20！");
+    } else if (card.id === "admin_sysop_dragon") {
+      opp.hp -= 10;
+      self.field.forEach(function(m) { m.atk += 30; });
+      ctx.drawCard(who); ctx.drawCard(who);
+      ctx.log("🐉 【ADMIN降臨】システムオペレーター竜！相手本体10ダメ＆味方全体ATK+30＆2枚ドロー！");
+    } else if (card.id === "admin_god_bot") {
+      opp.hand = [];
+      ctx.drawCard(who); ctx.drawCard(who);
+      ctx.log("🤖 【ADMIN降臨】巡回監視AIモデレーター零号機！相手手札全消滅＆2枚ドロー！");
     } else if (card.id === "admin_god_dev") {
       card.shield = true;
       var stolenNames = [];
@@ -4625,6 +5165,253 @@ window.CardEffects = {
     } else if (card.id === "n_gacha_salt") {
       self.hp = Math.min(20, self.hp + 2);
       ctx.log("🧂 爆死スクショ供養勢！いいねでメンタルが2回復！");
+    }
+    // ================= 第6弾：AI・テクノロジー＆未来インターネット編 召喚効果 =================
+    else if (card.id === "god_genesis_meme") {
+      card.pierceShield = true;
+      opp.field = [];
+      self.field.forEach(function(m) { m.atk += 5; m.hp += 5; m.shield = true; });
+      ctx.drawCard(who); ctx.drawCard(who); ctx.drawCard(who);
+      opp.hp -= 5;
+      ctx.log("👑 【伝説降臨】インターネットの創世神！相手盤面を全消滅＋味方全体ATK+5・HP+5＆無敵バリア＋3枚ドロー＋相手本体に5ダメージ！");
+    } else if (card.id === "god_singularity") {
+      self.field.forEach(function(m) { m.atk += 3; m.hp += 3; m.shield = true; });
+      ctx.drawCard(who); ctx.drawCard(who);
+      opp.hp -= 3;
+      ctx.log("🧠 【GOD降臨】シンギュラリティ到達！味方全体攻撃+3・HP+3＆無敵バリア＋2枚ドロー＋相手本体3ダメージ！");
+    } else if (card.id === "ur_deepfake_master") {
+      if (t0 !== -1 && opp.field[t0]) {
+        var copied = opp.field[t0];
+        card.atk = Math.max(card.atk, copied.atk);
+        card.hp = Math.max(card.hp, copied.hp);
+        ctx.log("🎭 ディープフェイク職人！「" + copied.name + "」を学習コピーしATK" + card.atk + "/HP" + card.hp + "になった！");
+      } else {
+        ctx.log("🎭 ディープフェイク職人がスタンバイ！");
+      }
+    } else if (card.id === "ur_agi_prototype") {
+      if (self.hand.length >= 3) {
+        self.field.forEach(function(m) { m.atk += 2; });
+        ctx.drawCard(who);
+        ctx.log("⚛️ 汎用人工知能AGI-0！豊富なデータ量で味方全体攻撃+2＆1枚ドロー！");
+      } else {
+        card.atk += 1;
+        ctx.log("⚛️ 汎用人工知能AGI-0！自己学習で攻撃力+1！");
+      }
+    } else if (card.id === "sr_spam_bot_factory") {
+      var spawned = 0;
+      while (self.field.length < 3 && spawned < 2) {
+        self.field.push({
+          id: "n_copy_bot_token", pack: 6, name: "自動生成コピーボット", type: "meme", era: "AI・テック",
+          rarity: "N", cost: 0, atk: 2, hp: 1, freshness: 2, icon: "🤖", canAttack: true, isBuzz: false
+        });
+        spawned++;
+      }
+      ctx.log("🏭 自動生成スパムボット量産機！コピーボットを" + spawned + "体展開した！");
+    } else if (card.id === "sr_ai_voice_cover") {
+      var spIdx = self.deck.findIndex(function(c) { return c.type === "spell"; });
+      if (spIdx !== -1) {
+        var pulledSp = self.deck.splice(spIdx, 1)[0];
+        self.hand.push(pulledSp);
+        ctx.log("🎙️ AI音声カバー職人！山札から構文「" + pulledSp.name + "」をサーチ＆ギガ+1！");
+      } else {
+        ctx.drawCard(who);
+        ctx.log("🎙️ AI音声カバー職人！1枚ドロー＆ギガ+1！");
+      }
+      self.giga = Math.min(self.maxGiga, self.giga + 1);
+    } else if (card.id === "sr_blockchain_nft") {
+      card.shield = true;
+      if (opp.hand.length >= 4) {
+        opp.hand.splice(Math.floor(Math.random() * opp.hand.length), 1);
+        ctx.log("🐵 高額NFTサル画像！無敵バリア付与＆相手の手札を1枚破棄！");
+      } else {
+        ctx.log("🐵 高額NFTサル画像！無敵バリアを付与！");
+      }
+    }
+    // ================= 第7弾：都市伝説・SCP・ネット怪談 召喚時効果 =================
+    else if (card.id === "god_redacted_entity") {
+      card.shield = true;
+      for (var dh = 0; dh < 2; dh++) {
+        if (opp.hand.length > 0) opp.hand.splice(Math.floor(Math.random() * opp.hand.length), 1);
+      }
+      var erasedNames = [];
+      for (var df = 0; df < 2; df++) {
+        if (opp.field.length > 0) {
+          var rIdx = Math.floor(Math.random() * opp.field.length);
+          erasedNames.push(opp.field[rIdx].name);
+          opp.field.splice(rIdx, 1);
+        }
+      }
+      ctx.log("👁️‍🗨️ 【GOD降臨】データ削除済み（[REDACTED]）！相手手札2枚＆盤面（" + (erasedNames.join("・") || "なし") + "）を次元消滅＆無敵バリア付与！");
+    } else if (card.id === "ur_scp_173_statue") {
+      card.shield = true;
+      if (t0 !== -1 && opp.field[t0]) {
+        opp.field[t0].canAttack = false;
+        opp.field[t0].frozenTurns = 1;
+        ctx.log("🗿 瞬き厳禁の彫刻！「" + opp.field[t0].name + "」を硬直（行動不能）させ自身に無敵バリア付与！");
+      } else {
+        ctx.log("🗿 瞬き厳禁の彫刻！自身に無敵バリアを付与！");
+      }
+    } else if (card.id === "ur_analog_horror_tape") {
+      var vanishedCount = 0;
+      for (var vi = opp.field.length - 1; vi >= 0; vi--) {
+        opp.field[vi].freshness -= 2;
+        if (opp.field[vi].freshness <= 0) {
+          opp.field.splice(vi, 1);
+          vanishedCount++;
+        }
+      }
+      if (vanishedCount > 0) opp.hp -= vanishedCount * 2;
+      ctx.log("📼 呪いのVHSテープ！相手全体の鮮度-2（" + vanishedCount + "体消滅＆相手本体に" + (vanishedCount * 2) + "ダメージ）！");
+    } else if (card.id === "sr_eight_feet_tall") {
+      self.hp = Math.min(20, self.hp + 2);
+      if (t0 !== -1 && opp.field[t0] && (opp.field[t0].cost || 0) <= 3) {
+        var takenName = opp.field[t0].name;
+        opp.field.splice(t0, 1);
+        ctx.log("👒 八尺様！「" + takenName + "」を異界へ連れ去り消滅させメンタル2回復！");
+      } else {
+        ctx.log("👒 八尺様！メンタルを2回復！");
+      }
+    } else if (card.id === "sr_kuchisake_onna") {
+      if (t0 !== -1 && opp.field[t0]) {
+        opp.field[t0].atk = Math.floor(opp.field[t0].atk / 2);
+        ctx.log("😷 口裂け女！「" + opp.field[t0].name + "」の攻撃力を半分にした！");
+      } else {
+        opp.hp -= 2;
+        ctx.log("😷 口裂け女！相手本体に2ダメージ！");
+      }
+    } else if (card.id === "sr_scp_096_shyguy") {
+      if (t0 !== -1 && opp.field[t0]) {
+        var target096 = opp.field[t0];
+        if (target096.shield) {
+          target096.shield = false;
+          ctx.log("😱 顔を見てはいけない男！「" + target096.name + "」の無敵バリアを破壊！");
+        } else {
+          target096.hp -= 3;
+          if (target096.hp <= 0) {
+            opp.field.splice(t0, 1);
+            card.atk += 2;
+            ctx.drawCard(who);
+            ctx.log("😱 顔を見てはいけない男！「" + target096.name + "」を撃破しATK+2＆1枚ドロー！");
+          } else {
+            ctx.log("😱 顔を見てはいけない男！「" + target096.name + "」に3ダメージ！");
+          }
+        }
+      }
+    } else if (card.id === "r_doppelganger") {
+      if (t0 !== -1 && self.field[t0] && self.field[t0] !== card) {
+        card.atk = self.field[t0].atk;
+        card.hp = self.field[t0].hp;
+        ctx.log("👥 ドッペルゲンガー！「" + self.field[t0].name + "」と同じATK" + card.atk + "/HP" + card.hp + "に擬態！");
+      } else {
+        ctx.log("👥 ドッペルゲンガーが闇の中から現れた！");
+      }
+    } else if (card.id === "r_jinmenken") {
+      ctx.drawCard(who);
+      ctx.log("🐕 高速道路の人面犬！1枚ドロー！");
+    } else if (card.id === "r_tinfoil_hat") {
+      card.shield = true;
+      if (Array.isArray(opp.traps) && opp.traps.length > 0) {
+        var remTrap = opp.traps.splice(Math.floor(Math.random() * opp.traps.length), 1)[0];
+        ctx.log("🛸 アルミホイル帽子の陰謀論者！無敵バリア付与＆相手の伏せ構文「" + remTrap.name + "」を暴いて破壊！");
+      } else {
+        ctx.log("🛸 アルミホイル帽子の陰謀論者！電波を遮断し無敵バリアを付与！");
+      }
+    } else if (card.id === "r_cursed_doll") {
+      self.hp = Math.min(20, self.hp + 1);
+      if (t0 !== -1 && opp.field[t0]) {
+        opp.field[t0].freshness--;
+        if (opp.field[t0].freshness <= 0) opp.field.splice(t0, 1);
+      }
+      ctx.log("🎎 髪が伸びる日本人形！相手ミームの鮮度-1＆メンタル1回復！");
+    } else if (card.id === "n_hanako_san") {
+      opp.hp -= 1;
+      ctx.log("🚪 トイレの花子さん！相手本体に1ダメージ！");
+    } else if (card.id === "n_shadow_person") {
+      self.hp = Math.min(20, self.hp + 2);
+      ctx.log("🖤 視界の端に映る黒い人影！メンタルを2回復！");
+    } else if (card.id === "n_static_tv") {
+      ctx.drawCard(who);
+      ctx.log("📺 砂嵐の深夜テレビ画面！1枚ドロー！");
+    } else if (card.id === "fused_keter_anomaly") {
+      card.canAttack = true;
+      card.shield = true;
+      opp.hp -= 2;
+      if (opp.field.length > 0) {
+        var kDel = opp.field.splice(Math.floor(Math.random() * opp.field.length), 1)[0];
+        ctx.log("☣️ 【合体降臨】Keterクラス複合収容違反！「" + kDel.name + "」を消滅＋相手本体2ダメ＋無敵バリア＆即攻撃！");
+      } else {
+        ctx.log("☣️ 【合体降臨】Keterクラス複合収容違反！相手本体2ダメ＋無敵バリア＆即攻撃！");
+      }
+    } else if (card.id === "fused_nightmare_queen") {
+      card.canAttack = true;
+      self.hp = Math.min(20, self.hp + 4);
+      for (var nq = opp.field.length - 1; nq >= 0; nq--) {
+        opp.field[nq].freshness--;
+        if (opp.field[nq].freshness <= 0) opp.field.splice(nq, 1);
+      }
+      ctx.drawCard(who);
+      ctx.log("👻 【合体降臨】令和の都市伝説・怪異の女王！相手全体鮮度-1＆メンタル4回復＆1枚ドロー＆即攻撃！");
+    }
+    // ================= 100連勝サバイバル限定カード 召喚時効果 =================
+    else if (card.id === "streak_10_scout") {
+      self.hp = Math.min(20, self.hp + 2);
+      ctx.drawCard(who);
+      ctx.log("🔦 【10連勝限定】深夜のネット巡回警備員！1枚ドロー＆メンタル2回復！");
+    } else if (card.id === "streak_30_debater") {
+      self.giga = Math.min(self.maxGiga, self.giga + 1);
+      if (t0 !== -1 && opp.field[t0]) {
+        opp.field[t0].atk = 0;
+        ctx.log("🗣️ 【30連勝限定】無敗のレスバ百戦錬磨！「" + opp.field[t0].name + "」の攻撃力を0にしギガ+1！");
+      } else {
+        ctx.log("🗣️ 【30連勝限定】無敗のレスバ百戦錬磨！ギガ+1！");
+      }
+    } else if (card.id === "streak_50_gatekeeper") {
+      self.hp = Math.min(20, self.hp + 3);
+      if (t0 !== -1 && opp.field[t0]) {
+        var gkDel = opp.field.splice(t0, 1)[0];
+        ctx.log("⛩️ 【50連勝限定】深淵ゲートキーパー！「" + gkDel.name + "」を消滅させ味方全体ATK+2＆メンタル3回復！");
+      } else {
+        ctx.log("⛩️ 【50連勝限定】深淵ゲートキーパー！味方全体ATK+2＆メンタル3回復！");
+      }
+      self.field.forEach(function(m) { m.atk += 2; });
+    } else if (card.id === "streak_80_emperor") {
+      card.shield = true;
+      card.canAttack = true;
+      for (var ei = opp.field.length - 1; ei >= 0; ei--) {
+        opp.field[ei].shield = false;
+        opp.field[ei].hp -= 5;
+        if (opp.field[ei].hp <= 0) opp.field.splice(ei, 1);
+      }
+      ctx.log("👑 【80連勝限定・GOD降臨】電脳帝国の覇王！相手全体の無敵バリアを剥がして5ダメージ＋自身に無敵バリア＆即攻撃！");
+    } else if (card.id === "streak_100_absolute") {
+      card.shield = true;
+      card.canAttack = true;
+      opp.field = [];
+      opp.traps = [];
+      opp.hp -= 5;
+      ctx.log("🌌 【100連勝制覇・GOD降臨】インターネットの絶対神！相手盤面＆伏せ構文を全消滅＋本体5ダメ＋無敵バリア＆即攻撃！");
+    } else if (card.id === "r_vrchat_mute") {
+      if (t0 !== -1 && self.field[t0]) {
+        self.field[t0].shield = true;
+        ctx.log("🥽 VRChatの無言勢！ジェスチャーで「" + self.field[t0].name + "」に無敵バリア付与！");
+      }
+    } else if (card.id === "r_ai_vtuber") {
+      self.hp = Math.min(20, self.hp + 2);
+      ctx.log("📡 24時間稼働AIライバー！癒やし配信でメンタル2回復！");
+    } else if (card.id === "r_robot_arm_fail") {
+      opp.hp -= 1;
+      ctx.log("🦾 ポンコツ二足歩行ロボット転倒！勢いで相手本体に1ダメージ！");
+    } else if (card.id === "n_ai_hands_6fingers") {
+      if (t0 !== -1 && opp.field[t0]) {
+        var h6Name = opp.field[t0].name;
+        ctx.dealDamageToMeme(opp.field[t0], 1);
+        ctx.cleanupDeadMemes();
+        ctx.log("🖐️ 指が6本あるAI生成イラスト！違和感で「" + h6Name + "」に1ダメージ！");
+      }
+    } else if (card.id === "n_smart_speaker") {
+      opp.hp -= 1;
+      ctx.drawCard(who);
+      ctx.log("🔊 深夜に突然喋り出すスマートスピーカー！相手本体に1ダメ＆1枚ドロー！");
     }
   },
 
@@ -5106,6 +5893,37 @@ window.CardEffects = {
       self.maxGiga = 10;
       self.giga = 10;
       ctx.log("🔨 【ADMIN権限発動】BANハンマー！相手場全消滅＆相手手札2枚破壊＆メンタル全回復＆ギガMAX！");
+    } else if (card.id === "admin_one_shot_kill") {
+      opp.hp -= 20;
+      ctx.drawCard(who);
+      ctx.log("⚡ 【ADMIN権限発動】強制勝利コマンド（/win）！相手メンタルに20ダメージ＆1枚ドロー！");
+    } else if (card.id === "admin_rollback") {
+      opp.hand = [];
+      opp.traps = [];
+      self.hp = 20;
+      ctx.log("⏪ 【ADMIN権限発動】サーバーロールバック！相手手札＆伏せ構文全消滅＆メンタル全回復！");
+    } else if (card.id === "admin_infinite_giga") {
+      self.maxGiga = 10;
+      self.giga = 10;
+      ctx.drawCard(who); ctx.drawCard(who); ctx.drawCard(who); ctx.drawCard(who);
+      ctx.log("♾️ 【ADMIN権限発動】無制限サーバー帯域！ギガ10＆山札から4枚ドロー！");
+    } else if (card.id === "admin_patch_buff") {
+      self.field.forEach(function(m) {
+        m.atk = Math.max(m.atk * 2, m.atk + 30);
+        m.hp = Math.max(m.hp * 2, m.hp + 30);
+        m.shield = true;
+      });
+      ctx.log("📈 【ADMIN権限発動】緊急上方修正パッチ！味方全体のATK・HP倍増＆無敵バリア付与！");
+    } else if (card.id === "admin_account_seize") {
+      var seized = [];
+      while (opp.field.length > 0 && self.field.length < 3) {
+        var mTake = opp.field.shift();
+        mTake.canAttack = true;
+        self.field.push(mTake);
+        seized.push(mTake.name);
+      }
+      opp.field = [];
+      ctx.log("🔑 【ADMIN権限発動】アカウント権限奪取！相手ミームを奪取（" + (seized.join("・") || "全消滅") + "）！");
     } else if (card.id === "admin_debug_mode") {
       ctx.drawCard(who); ctx.drawCard(who); ctx.drawCard(who);
       self.hand.forEach(function(h) { h.cost = 0; });
@@ -5207,6 +6025,271 @@ window.CardEffects = {
       } else {
         ctx.log("🎁 連続ログインボーナス！メンタル+1！");
       }
+    }
+    // ================= 第6弾：AI・テクノロジー＆未来インターネット編 スペル効果 =================
+    else if (card.id === "god_unplug_server") {
+      state.activeTrend = null;
+      self.traps = []; opp.traps = [];
+      self.field = []; opp.field = [];
+      self.maxGiga = Math.min(10, Math.max(3, self.maxGiga));
+      opp.maxGiga = Math.min(10, Math.max(3, opp.maxGiga));
+      self.giga = 3; opp.giga = 3;
+      ctx.log("🔌 【GOD構文】サーバー物理破壊！トレンド・伏せ構文・場のミームを全て強制リセット＆両者ギガ3！");
+    } else if (card.id === "ur_god_prompt") {
+      var hasAi = self.field.some(function(m) { return m.era === "AI・テック"; });
+      var boost = hasAi ? 4 : 2;
+      if (t0 !== -1 && self.field[t0]) {
+        self.field[t0].atk += boost;
+        self.field[t0].shield = true;
+        ctx.log("📜 神プロンプト詠唱！「" + self.field[t0].name + "」に攻撃+" + boost + "＆無敵バリア付与！");
+      }
+      ctx.drawCard(who);
+      if (hasAi) ctx.drawCard(who);
+    } else if (card.id === "sr_hallucination") {
+      if (t0 !== -1 && opp.field[t0]) {
+        var halName = opp.field[t0].name;
+        ctx.dealDamageToMeme(opp.field[t0], 4);
+        if (Math.random() < 0.5) {
+          self.hp -= 2;
+          ctx.log("🌀 ハルシネーション！「" + halName + "」に4ダメ！（大嘘がバレて自分もメンタル-2）");
+        } else {
+          ctx.log("🌀 ハルシネーション！自信満々の説得力で「" + halName + "」に4ダメージ！");
+        }
+      }
+    } else if (card.id === "sr_algorithm_ban") {
+      if (t0 !== -1 && opp.field[t0]) {
+        var abTarget = opp.field[t0];
+        abTarget.shield = false;
+        if (abTarget.cost <= 3) {
+          opp.field.splice(t0, 1);
+          ctx.log("⚖️ AI自動モデレーション誤BAN！「" + abTarget.name + "」は即座にアカウント消滅した！");
+        } else {
+          ctx.log("⚖️ AI自動モデレーション誤BAN！「" + abTarget.name + "」の無敵バリアを剥がした！");
+        }
+      }
+    } else if (card.id === "r_dolphin_assistant") {
+      if (t0 !== -1 && opp.field[t0]) {
+        var dolName = opp.field[t0].name;
+        opp.field[t0].freshness -= 2;
+        opp.field = opp.field.filter(function(m) { return m.freshness > 0; });
+        ctx.log("🐬 「お前を消す方法」「" + dolName + "」の鮮度-2＆1枚ドロー！");
+      } else {
+        ctx.log("🐬 「お前を消す方法」1枚ドロー！");
+      }
+      ctx.drawCard(who);
+    } else if (card.id === "r_crypto_crash") {
+      var spentGiga = self.giga;
+      self.giga = 0;
+      var cDmg = Math.max(2, spentGiga * 2);
+      if (t0 !== -1 && opp.field[t0]) {
+        var ccName = opp.field[t0].name;
+        ctx.dealDamageToMeme(opp.field[t0], cDmg);
+        ctx.log("📉 仮想通貨の暴落！全ギガ(" + spentGiga + ")を溶かし「" + ccName + "」に" + cDmg + "ダメージ！");
+      }
+    } else if (card.id === "r_lora_finetune") {
+      if (t0 !== -1 && self.field[t0]) {
+        self.field[t0].atk += 2; self.field[t0].hp += 2; self.field[t0].freshness += 1;
+        ctx.log("🧬 追加学習LoRAモデル適用！「" + self.field[t0].name + "」攻撃+2＆HP+2＆鮮度+1！");
+      }
+    } else if (card.id === "r_copilot_coding") {
+      ctx.drawCard(who); ctx.drawCard(who);
+      self.hand.forEach(function(h) { if (h.era === "AI・テック") h.cost = Math.max(0, h.cost - 1); });
+      ctx.log("⌨️ AIコード補完！2枚ドロー＆手札の「AI・テック」全てのコスト-1！");
+    } else if (card.id === "r_metaverse_land") {
+      if (self.maxGiga < 10) self.maxGiga++;
+      self.field.forEach(function(m) { m.hp += 2; });
+      ctx.log("🌐 過疎メタバースの高級土地！最大ギガ+1＆味方全体のHP+2！");
+    } else if (card.id === "r_deep_learning_loop") {
+      if (t0 !== -1 && opp.field[t0]) {
+        var dlName = opp.field[t0].name;
+        opp.field[t0].atk = Math.floor(opp.field[t0].atk / 2);
+        opp.field[t0].freshness -= 1;
+        opp.field = opp.field.filter(function(m) { return m.freshness > 0; });
+        ctx.log("🔁 過学習オーバーフィッティング！「" + dlName + "」の攻撃力半減＆鮮度-1！");
+      }
+    } else if (card.id === "n_captcha_traffic") {
+      if (t0 !== -1 && opp.field[t0]) {
+        var ctName = opp.field[t0].name;
+        opp.field[t0].atk = 0;
+        opp.field[t0].freshness -= 1;
+        opp.field = opp.field.filter(function(m) { return m.freshness > 0; });
+        ctx.log("🚦 信号機をすべて選択してください！「" + ctName + "」の攻撃力0＆鮮度-1！");
+      }
+    } else if (card.id === "n_chatgpt_sorry") {
+      self.hp = Math.min(20, self.hp + 2);
+      if (t0 !== -1 && opp.field[t0]) {
+        opp.field[t0].atk = Math.max(0, opp.field[t0].atk - 2);
+        ctx.log("🙇‍♂️ 「申し訳ありません、AI言語モデルとして…」「" + opp.field[t0].name + "」の攻撃力-2＆メンタル+2！");
+      } else {
+        ctx.log("🙇‍♂️ 「申し訳ありません、AI言語モデルとして…」メンタル+2！");
+      }
+    } else if (card.id === "n_token_limit") {
+      if (t0 !== -1 && opp.field[t0]) {
+        var tlName = opp.field[t0].name;
+        ctx.dealDamageToMeme(opp.field[t0], 2);
+        ctx.log("🧱 トークン上限到達！「" + tlName + "」に2ダメージ！");
+      }
+    } else if (card.id === "n_gpu_fan_max") {
+      if (t0 !== -1 && self.field[t0]) {
+        self.field[t0].atk += 2;
+        self.field[t0].freshness = Math.max(1, self.field[t0].freshness - 1);
+        ctx.log("🌀 冷却ファン全開！「" + self.field[t0].name + "」の攻撃力+2＆鮮度-1！");
+      }
+    } else if (card.id === "n_prompt_typo") {
+      if (t0 !== -1 && self.field[t0]) {
+        self.field[t0].hp += 3; self.field[t0].atk += 1;
+        ctx.log("🎲 プロンプトの誤字で謎生物爆誕！「" + self.field[t0].name + "」のHP+3＆攻撃力+1！");
+      }
+    }
+    // ================= 第7弾：都市伝説・SCP・ネット怪談 スペル効果 =================
+    else if (card.id === "god_kisaragi_station") {
+      while (self.hand.length > 0) self.deck.push(self.hand.pop());
+      while (opp.hand.length > 0) opp.deck.push(opp.hand.pop());
+      self.deck.sort(function() { return Math.random() - 0.5; });
+      opp.deck.sort(function() { return Math.random() - 0.5; });
+      opp.field = [];
+      opp.hp -= 4;
+      ctx.drawCard(who); ctx.drawCard(who); ctx.drawCard(who);
+      ctx.log("🚉 【GOD構文】きさらぎ駅終着点！両者の手札を異界へ送り相手盤面全消滅＋相手本体4ダメ＋3枚ドロー！");
+    } else if (card.id === "ur_backrooms_noclip") {
+      if (t0 !== -1 && opp.field[t0]) {
+        var brName = opp.field[t0].name;
+        opp.field.splice(t0, 1);
+        ctx.log("🟨 裏部屋への壁抜け！「" + brName + "」をBackroomsへ追放消滅！");
+      }
+      var ulIdx = self.deck.findIndex(function(c) { return c.era === "都市伝説"; });
+      if (ulIdx !== -1) {
+        var ulCard = self.deck.splice(ulIdx, 1)[0];
+        self.hand.push(ulCard);
+        ctx.log("🟨 山札から都市伝説「" + ulCard.name + "」を手札に引きずり込んだ！");
+      } else {
+        ctx.drawCard(who);
+      }
+    } else if (card.id === "sr_amnesia_agent") {
+      if (t0 !== -1 && opp.field[t0]) {
+        opp.field[t0].shield = false;
+        opp.field[t0].atk = 2;
+        opp.field[t0].hp = 2;
+        ctx.log("🕶️ 財団の記憶処理エージェント！「" + opp.field[t0].name + "」の記憶とバフを消去しATK2/HP2に初期化！");
+      }
+      ctx.drawCard(who);
+    } else if (card.id === "sr_kunekune") {
+      if (opp.hand.length > 0) {
+        opp.hand.splice(Math.floor(Math.random() * opp.hand.length), 1);
+      }
+      if (t0 !== -1 && opp.field[t0]) {
+        opp.field[t0].atk = Math.max(0, opp.field[t0].atk - 2);
+        opp.field[t0].freshness--;
+        if (opp.field[t0].freshness <= 0) opp.field.splice(t0, 1);
+      }
+      ctx.log("〰️ 田んぼのくねくね！相手手札1枚破棄＆相手ミーム攻撃-2・鮮度-1！");
+    } else if (card.id === "r_kokkuri_san") {
+      self.hp -= 1;
+      ctx.drawCard(who); ctx.drawCard(who);
+      ctx.log("🪙 こっくりさん！代償にメンタル1ダメージを受け山札から2枚ドロー！");
+    } else if (card.id === "r_red_room_popup") {
+      if (t0 !== -1 && opp.field[t0]) {
+        if (opp.field[t0].shield) {
+          opp.field[t0].shield = false;
+          ctx.log("🟥 赤い部屋のポップアップ！「" + opp.field[t0].name + "」の無敵バリアを破壊！");
+        } else {
+          opp.field[t0].hp -= 3;
+          if (opp.field[t0].hp <= 0) opp.field.splice(t0, 1);
+          ctx.log("🟥 赤い部屋のポップアップ！相手ミームに3ダメージ！");
+        }
+      }
+      if (opp.hand.length >= 4) {
+        opp.hp -= 2;
+        ctx.log("🟥 手札4枚以上のため赤い部屋が閉じず相手本体にも2ダメージ！");
+      }
+    } else if (card.id === "r_404_ghost_page") {
+      self.giga = Math.min(self.maxGiga, self.giga + 1);
+      ctx.drawCard(who);
+      ctx.log("🕸️ 存在しないはずの404アーカイブ！ギガ+1＆1枚ドロー！");
+    } else if (card.id === "r_sleep_paralysis") {
+      if (t0 !== -1 && opp.field[t0]) {
+        opp.field[t0].canAttack = false;
+        opp.field[t0].frozenTurns = 1;
+        opp.field[t0].atk = Math.max(0, opp.field[t0].atk - 2);
+        ctx.log("👤 金縛りの黒い影！「" + opp.field[t0].name + "」を行動不能＆攻撃力-2！");
+      }
+    } else if (card.id === "r_ufo_abduction") {
+      if (t0 !== -1 && opp.field[t0]) {
+        opp.field[t0].hp = 1;
+      }
+      self.field.forEach(function(m) { if (m.era === "都市伝説") m.atk += 1; });
+      ctx.log("🛸 キャトルミューティレーション！相手ミームのHPを1にし、味方「都市伝説」全体の攻撃力+1！");
+    } else if (card.id === "n_two_am_knock") {
+      if (t0 !== -1 && opp.field[t0]) {
+        opp.field[t0].atk = Math.max(0, opp.field[t0].atk - 2);
+        opp.field[t0].freshness--;
+        if (opp.field[t0].freshness <= 0) opp.field.splice(t0, 1);
+        ctx.log("✊ 深夜のドアノック音！相手ミーム攻撃-2＆鮮度-1！");
+      }
+    } else if (card.id === "n_cursed_chain") {
+      opp.hp -= 2;
+      self.hp = Math.min(20, self.hp + 1);
+      ctx.log("📲 「この投稿を回さないと…」コピペ！相手本体に2ダメージ＆自分メンタル1回復！");
+    } else if (card.id === "n_mirror_444") {
+      if (t0 !== -1 && self.field[t0]) {
+        self.field[t0].atk += 2;
+        self.field[t0].freshness--;
+        if (self.field[t0].freshness <= 0) self.field.splice(t0, 1);
+        ctx.log("🪞 午前4時44分の合わせ鏡！味方ミームの攻撃+2＆鮮度-1！");
+      }
+    } else if (card.id === "n_red_mantle") {
+      if (t0 !== -1 && opp.field[t0]) {
+        if (opp.field[t0].shield) {
+          opp.field[t0].shield = false;
+        } else {
+          opp.field[t0].hp -= 2;
+          if (opp.field[t0].hp <= 0) opp.field.splice(t0, 1);
+        }
+        ctx.log("🧣 赤マント青マントの選択！相手ミームに2ダメージ！");
+      }
+    } else if (card.id === "n_ghost_photo") {
+      if (t0 !== -1 && self.field[t0]) {
+        self.field[t0].hp += 3;
+        self.field[t0].atk += 1;
+        ctx.log("📷 心霊写真の白い手！「" + self.field[t0].name + "」のHP+3＆攻撃力+1！");
+      }
+    }
+    // ================= 100連勝サバイバル限定カード スペル効果 =================
+    else if (card.id === "streak_20_firewall") {
+      self.hp = Math.min(20, self.hp + 3);
+      if (t0 !== -1 && self.field[t0]) {
+        self.field[t0].shield = true;
+      }
+      ctx.drawCard(who);
+      ctx.log("🛡️ 【20連勝限定】鉄壁のメンタルシールド！味方に無敵バリア付与＆メンタル3回復＆1枚ドロー！");
+    } else if (card.id === "streak_40_reload") {
+      while (self.hand.length > 0) self.deck.push(self.hand.pop());
+      self.deck.sort(function() { return Math.random() - 0.5; });
+      for (var r4 = 0; r4 < 4; r4++) ctx.drawCard(who);
+      self.hp = Math.min(20, self.hp + 2);
+      ctx.log("🔄 【40連勝限定】神速F5リロード戦術！手札を全て山札に戻して4枚ドロー＆メンタル2回復！");
+    } else if (card.id === "streak_60_counter") {
+      // Trap handled in game.js
+    } else if (card.id === "streak_70_miracle") {
+      for (var m7 = opp.field.length - 1; m7 >= 0; m7--) {
+        if (opp.field[m7].shield) {
+          opp.field[m7].shield = false;
+        } else {
+          opp.field[m7].hp -= 4;
+          if (opp.field[m7].hp <= 0) opp.field.splice(m7, 1);
+        }
+      }
+      self.hp = Math.min(20, self.hp + 5);
+      ctx.drawCard(who); ctx.drawCard(who);
+      ctx.log("☄️ 【70連勝限定】起死回生の逆転バズ砲！相手全体に4ダメージ＆メンタル5回復＆2枚ドロー！");
+    } else if (card.id === "streak_90_chronos") {
+      for (var c9 = 0; c9 < 2; c9++) {
+        if (opp.hand.length > 0) opp.hand.splice(Math.floor(Math.random() * opp.hand.length), 1);
+        if (opp.field.length > 0) opp.field.splice(Math.floor(Math.random() * opp.field.length), 1);
+      }
+      self.hp = Math.min(20, self.hp + 6);
+      self.giga = self.maxGiga;
+      ctx.log("⏳ 【90連勝限定・GOD構文】時空歪曲のネットクロノス！相手手札2枚＆ミーム2体消滅＋メンタル6回復＆ギガ全回復！");
     }
 
     ctx.cleanupDeadMemes();
@@ -5324,6 +6407,7 @@ window.addEventListener("error", function(ev) {
     { id: "enjo",     name: "【炎上常連】",           price: 30000,   style: "title-style-red",     desc: "高火力・ハイリスクを愛する危険人物" },
     { id: "haijin",   name: "【廃人】",               price: 50000,   style: "title-style-rainbow", desc: "寝食を忘れてレスバに身を捧げた猛者" },
     { id: "creator",  name: "【ネットの創造神】",     price: 1000000, style: "title-style-god",     desc: "100万BPを極めし真の創造神の称号" },
+    { id: "streak100", name: "【インターネットの絶対神】", price: 0,   style: "title-style-god",     desc: "100連勝サバイバル完全制覇の証（非売品）", secret: true },
     { id: "admin",    name: "【ADMIN】",              price: 0,       style: "title-style-admin",   desc: "運営・開発者権限を持つ者だけのシークレット称号", secret: true }
   ];
 
@@ -5423,6 +6507,7 @@ window.addEventListener("error", function(ev) {
 
       // 通常カード（シークレット除外）＋合体進化カードをすべて候補にまとめる
       var candidateCards = ALL_CARDS.filter(function(c) {
+        if (c.isShopLegend) return false;
         return !c.isAdminOnly || (userData.collection[c.id] || 0) > 0;
       }).slice();
       if (typeof FUSION_RECIPES !== "undefined") {
@@ -5574,6 +6659,70 @@ window.addEventListener("error", function(ev) {
       } else {
         container.appendChild(hGrid);
       }
+    } else if (currentShopTab === "legend") {
+      var legendCards = ALL_CARDS.filter(function(c) { return c.isShopLegend; });
+      var lWrap = document.createElement("div");
+      lWrap.style.cssText = "display:flex; flex-direction:column; gap:12px;";
+
+      legendCards.forEach(function(lc) {
+        var ownedCount = (userData.collection && userData.collection[lc.id]) ? userData.collection[lc.id] : 0;
+        var price = lc.shopPrice || 1000000;
+        var maxOwned = 3;
+        var isMax = ownedCount >= maxOwned;
+
+        var box = document.createElement("div");
+        box.style.cssText = "background: linear-gradient(135deg, rgba(45,27,78,0.96), rgba(15,23,42,0.98)); border: 2px solid #ffd32a; border-radius: 14px; padding: 14px; box-shadow: 0 0 24px rgba(255,211,42,0.35); display:flex; flex-direction:column; gap:10px;";
+        box.innerHTML =
+          '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">' +
+            '<div style="display:flex; align-items:center; gap:10px;">' +
+              '<span style="font-size:2rem; filter:drop-shadow(0 0 8px #ffd32a);">' + lc.icon + '</span>' +
+              '<div>' +
+                '<span style="display:inline-block; background:linear-gradient(90deg,#f59e0b,#ffd32a); color:#1c1917; font-weight:900; font-size:0.68rem; padding:2px 8px; border-radius:999px; margin-bottom:3px;">👑 ショップ限定・伝説GOD（パック排出なし）</span>' +
+                '<div style="font-size:1rem; font-weight:900; color:#ffd32a;">' + lc.name + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div style="text-align:right;">' +
+              '<div style="font-size:0.76rem; color:#cbd5e1;">所持枚数: <strong style="color:#00ff88; font-size:0.92rem;">' + ownedCount + '</strong> / ' + maxOwned + ' 枚</div>' +
+              '<div style="font-size:0.86rem; font-weight:900; color:#ffd32a;">💎 ' + price.toLocaleString() + ' BP</div>' +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex; gap:10px; flex-wrap:wrap; font-size:0.78rem; background:rgba(0,0,0,0.45); padding:8px 10px; border-radius:8px; border:1px solid rgba(255,211,42,0.25);">' +
+            '<span>種別: <strong style="color:#fff;">ミーム（' + lc.era + '）</strong></span>' +
+            '<span>コスト: <strong style="color:#38bdf8;">' + lc.cost + '</strong></span>' +
+            '<span>ATK: <strong style="color:#f87171;">' + lc.atk + '</strong></span>' +
+            '<span>HP: <strong style="color:#4ade80;">' + lc.hp + '</strong></span>' +
+            '<span>鮮度: <strong style="color:#facc15;">' + lc.freshness + '</strong></span>' +
+          '</div>' +
+          '<div style="font-size:0.8rem; color:#f1f5f9; line-height:1.45; background:rgba(255,211,42,0.08); padding:9px 10px; border-radius:8px; border-left:3px solid #ffd32a;">' +
+            lc.desc +
+          '</div>' +
+          '<button type="button" class="' + (isMax ? "sub-btn" : "primary-btn") + '" style="width:100%; padding:10px; font-size:0.88rem; font-weight:900;">' +
+            (isMax ? "✅ 最大所持数（3枚）達成済み" : ("👑 " + price.toLocaleString() + " BP で伝説のカードを購入する")) +
+          '</button>';
+
+        box.querySelector("button").addEventListener("click", function() {
+          if (isMax) {
+            alert("すでに最大枚数（3枚）を所持しています！デッキ編成からデッキに組み込めます。");
+            return;
+          }
+          if ((userData.points || 0) < price) {
+            alert("バズポイントが足りません！\n必要: " + price.toLocaleString() + " BP / 現在: " + (userData.points || 0).toLocaleString() + " BP");
+            return;
+          }
+          if (!confirm(price.toLocaleString() + " BP を使って伝説のカード\n「" + lc.name + "」を購入しますか？")) return;
+          userData.points -= price;
+          if (!userData.collection) userData.collection = {};
+          userData.collection[lc.id] = (userData.collection[lc.id] || 0) + 1;
+          saveUserData();
+          renderBpShopContent();
+          if (typeof updateAllBanners === "function") updateAllBanners();
+          alert("🎉 伝説のカード「" + lc.name + "」を獲得しました！（現在所持数: " + userData.collection[lc.id] + "枚）\nデッキ編成画面からデッキに入れることができます！");
+        });
+
+        lWrap.appendChild(box);
+      });
+
+      container.appendChild(lWrap);
     } else if (currentShopTab === "playmats") {
       var pGrid = document.createElement("div");
       pGrid.className = "shop-grid";
@@ -5715,6 +6864,8 @@ window.addEventListener("error", function(ev) {
         if (typeof parsed.equippedTitle !== "string") parsed.equippedTitle = "";
         if (!Array.isArray(parsed.unlockedTitles)) parsed.unlockedTitles = [];
         if (!Array.isArray(parsed.holoCards)) parsed.holoCards = [];
+        if (typeof parsed.bestStreak !== "number") parsed.bestStreak = 0;
+        if (!parsed.streakRun || typeof parsed.streakRun !== "object") parsed.streakRun = null;
         return parsed;
       } catch (e) {}
     }
@@ -5726,6 +6877,8 @@ window.addEventListener("error", function(ev) {
       unlockedPlaymats: ["default"],
       equippedTitle: "",
       unlockedTitles: [],
+      bestStreak: 0,
+      streakRun: null,
       holoCards: [],
       points: 1500,
       collection: { mona: 3, giko: 3, yaruo: 3, numai: 3, kusa: 3, neko: 3, chiikawa: 3, ronpa: 2, ojisan: 2, kmr: 3, mur: 3, tono: 2, kirinuki: 3, zombie: 3, kagiaka: 2 },
@@ -5900,7 +7053,8 @@ window.addEventListener("error", function(ev) {
     document.getElementById("detail-title").innerText = card.name;
 
     var artEl = document.getElementById("detail-art");
-    artEl.innerHTML = card.img ? '<img src="' + card.img + '" alt="' + card.name + '">' : (card.icon || "🌐");
+    var detailArtSrc = card.img || (typeof window.getCardMemeArt === "function" ? window.getCardMemeArt(card) : "");
+    artEl.innerHTML = detailArtSrc ? '<img src="' + detailArtSrc + '" alt="' + card.name + '">' : (card.icon || "🌐");
 
     var statsEl = document.getElementById("detail-stats");
     if (card.type === "meme") {
@@ -5916,7 +7070,7 @@ window.addEventListener("error", function(ev) {
     }
 
     document.getElementById("detail-desc").innerText = card.desc || "効果なし";
-    document.getElementById("detail-pack").innerText = card.isAdminOnly ? "収録: 👑 管理者専用（非売品）" : ("収録: 第" + (card.pack || 1) + "弾パック");
+    document.getElementById("detail-pack").innerText = card.isAdminOnly ? "収録: 👑 管理者専用（非売品）" : (card.isStreakReward ? ("収録: 🔥 100連勝サバイバル報酬（" + (card.streakReq || 10) + "連勝達成）") : ("収録: 第" + (card.pack || 1) + "弾パック"));
     document.getElementById("detail-owned").innerText = "所持数: " + (userData.collection[card.id] || 0) + "枚";
 
     modal.style.display = "flex";
@@ -6132,7 +7286,7 @@ window.addEventListener("error", function(ev) {
   });
 
   _on("admin-unlock-all", "click", function() {
-    var normalCards = ALL_CARDS.filter(function(c) { return !c.isAdminOnly; });
+    var normalCards = ALL_CARDS.filter(function(c) { return !c.isAdminOnly && !c.isStreakReward; });
     normalCards.forEach(function(c) {
       userData.collection[c.id] = 3;
     });
@@ -6162,6 +7316,30 @@ window.addEventListener("error", function(ev) {
       userData.equippedTitle = "admin";
       saveUserData();
       setAdminStatus("🔰 隠し称号【ADMIN】を解放し、装備しました！");
+    });
+  }
+
+  var btnCopyAdminDeck = document.getElementById("admin-copy-admin-deck");
+  if (btnCopyAdminDeck) {
+    btnCopyAdminDeck.addEventListener("click", function() {
+      window.__adminPanelUnlocked = true;
+      if (!userData.collection) userData.collection = {};
+      var adminDeckIds = RENTAL_DECKS.rental_admin.ids.slice();
+      adminDeckIds.forEach(function(cid) {
+        userData.collection[cid] = Math.max(userData.collection[cid] || 0, 3);
+      });
+      if (!Array.isArray(userData.decks) || userData.decks.length === 0) {
+        userData.decks = createDefaultDecks(adminDeckIds);
+      } else {
+        userData.decks[currentDeckSlot] = {
+          name: "🔰 ADMIN運営最強デッキ",
+          ids: adminDeckIds
+        };
+      }
+      editingDeckCards = adminDeckIds.slice();
+      saveUserData();
+      if (typeof populateBattleDeckSelect === "function") populateBattleDeckSelect();
+      setAdminStatus("🔰 全40枚ADMINカード構成の運営最強デッキをマイデッキ枠にセット＆全14種を付与しました！");
     });
   }
 
@@ -6226,10 +7404,11 @@ window.addEventListener("error", function(ev) {
   document.querySelectorAll(".admin-cutin-btn").forEach(function(btn) {
     btn.addEventListener("click", function() {
       var cutinType = btn.getAttribute("data-cutin");
-      var samplePool = ALL_CARDS.filter(function(c) { return c.rarity === adminPreviewRarity; });
+      var testRarity = (cutinType === "gaisen") ? "GOD" : adminPreviewRarity;
+      var samplePool = ALL_CARDS.filter(function(c) { return c.rarity === testRarity; });
       var sampleCard = samplePool.length > 0 ? samplePool[Math.floor(Math.random() * samplePool.length)] : ALL_CARDS[0];
       var _m_admin_modal = document.getElementById("admin-modal"); if(_m_admin_modal) { _m_admin_modal.style.display = "none"; _m_admin_modal.style.pointerEvents = "none"; }
-      triggerSpecialCutin(adminPreviewRarity, function() {
+      triggerSpecialCutin(testRarity, function() {
         var _m_admin_modal = document.getElementById("admin-modal"); if(_m_admin_modal) { _m_admin_modal.style.display = "flex"; _m_admin_modal.style.pointerEvents = "auto"; }
         setAdminStatus("演出「" + btn.innerText + "（" + adminPreviewRarity + "）」の再生が完了しました！");
       }, [sampleCard], cutinType);
@@ -6540,6 +7719,8 @@ window.addEventListener("error", function(ev) {
     var tab3 = document.getElementById("tab-pack-3");
     var tab4 = document.getElementById("tab-pack-4");
     var tab5 = document.getElementById("tab-pack-5");
+    var tab6 = document.getElementById("tab-pack-6");
+    var tab7 = document.getElementById("tab-pack-7");
     var pVisual = document.getElementById("preview-pack-visual");
     var pEmblem = document.getElementById("preview-pack-emblem");
     var pTitle = document.getElementById("preview-pack-title");
@@ -6551,7 +7732,9 @@ window.addEventListener("error", function(ev) {
     if (tab3) tab3.classList.remove("active", "vol3");
     if (tab4) tab4.classList.remove("active", "vol4");
     if (tab5) tab5.classList.remove("active", "vol5");
-    pVisual.classList.remove("vol2", "vol3", "vol4", "vol5");
+    if (tab6) tab6.classList.remove("active", "vol6");
+    if (tab7) tab7.classList.remove("active", "vol7");
+    pVisual.classList.remove("vol2", "vol3", "vol4", "vol5", "vol6", "vol7");
 
     if (packNo === 1) {
       tab1.classList.add("active");
@@ -6576,12 +7759,24 @@ window.addEventListener("error", function(ev) {
       pEmblem.innerText = "🎮";
       pTitle.innerText = "VOL.4 GAME";
       pSub.innerHTML = "第4弾：ゲーム＆実況者・RTA編（全" + count + "種）<br>RTA完走者＆復活ラスボスGOD収録！";
-    } else {
+    } else if (packNo === 5) {
       if (tab5) tab5.classList.add("active", "vol5");
       pVisual.classList.add("vol5");
       pEmblem.innerText = "📱";
       pTitle.innerText = "VOL.5 SOSHAGE";
       pSub.innerHTML = "第5弾：スマホ・ソシャゲ＆SNSバズ編（全" + count + "種）<br>新システム『トレンド』『伏せ構文』＆GOD2種収録！";
+    } else if (packNo === 6) {
+      if (tab6) tab6.classList.add("active", "vol6");
+      pVisual.classList.add("vol6");
+      pEmblem.innerText = "🤖";
+      pTitle.innerText = "VOL.6 AI & TECH";
+      pSub.innerHTML = "第6弾：AI・テクノロジー＆未来ネット編（全" + count + "種）<br>学習コピー＆シンギュラリティGOD2種収録！";
+    } else {
+      if (tab7) tab7.classList.add("active", "vol7");
+      pVisual.classList.add("vol7");
+      pEmblem.innerText = "👻";
+      pTitle.innerText = "VOL.7 URBAN LEGEND";
+      pSub.innerHTML = "第7弾：都市伝説・SCP＆ネット怪談編（全" + count + "種）<br>次元追放・認識災害＆深淵GOD2種収録！";
     }
   }
 
@@ -6590,6 +7785,8 @@ window.addEventListener("error", function(ev) {
   _on("tab-pack-3", "click", function() { selectPackTab(3); });
   _on("tab-pack-4", "click", function() { selectPackTab(4); });
   _on("tab-pack-5", "click", function() { selectPackTab(5); });
+  _on("tab-pack-6", "click", function() { selectPackTab(6); });
+  _on("tab-pack-7", "click", function() { selectPackTab(7); });
 
   function renderPackCardListModal() {
     var packCards = ALL_CARDS.filter(function(c) { return c.pack === selectedPackNo; });
@@ -6601,7 +7798,9 @@ window.addEventListener("error", function(ev) {
       2: "📋 第2弾：カオス＆深淵編",
       3: "📋 第3弾：アニメミーム＆名言編",
       4: "📋 第4弾：ゲーム＆実況者・RTA編",
-      5: "📋 第5弾：スマホ・ソシャゲ＆SNSバズ編"
+      5: "📋 第5弾：スマホ・ソシャゲ＆SNSバズ編",
+      6: "📋 第6弾：AI・テクノロジー＆未来ネット編",
+      7: "📋 第7弾：都市伝説・SCP＆ネット怪談編"
     };
     document.getElementById("modal-pack-title").innerText =
       (packTitles[selectedPackNo] || "📋 パック一覧") + "（全" + packCards.length + "種）";
@@ -7154,6 +8353,34 @@ window.addEventListener("error", function(ev) {
       this.tone(1318.5, "square", 0.22, 0.24, 0.18);
       if (isGod) this.tone(1760, "triangle", 0.5, 0.26, 0.28);
     },
+    gaisenBlackout: function() {
+      // 重低音プチュン無音化音
+      this.noise(0.18, 0.35, 0, 420);
+      this.tone(95, "sawtooth", 0.32, 0.28, 0, 32);
+    },
+    gaisenStopReel: function(stepIndex) {
+      // 左(G)・中(O)・右(D)停止時の重厚神殿ベル＆雷鳴
+      var freqs = [523.25, 659.25, 783.99];
+      var f = freqs[stepIndex] || 783.99;
+      this.noise(0.14, 0.28, 0, 1800);
+      this.tone(110, "sawtooth", 0.22, 0.25, 0, 55);
+      this.tone(f, "triangle", 0.38, 0.28, 0.02);
+      this.tone(f * 2, "sine", 0.42, 0.2, 0.04);
+    },
+    gaisenGodDescend: function() {
+      // 凱旋GOD降臨 パイプオルガン＆聖歌ファンファーレ
+      this.noise(0.55, 0.4, 0, 2400);
+      var notes = [
+        [261.63, 0.00, 0.35], [329.63, 0.00, 0.35], [392.00, 0.00, 0.35],
+        [523.25, 0.28, 0.32], [659.25, 0.52, 0.32], [783.99, 0.76, 0.45],
+        [1046.50, 1.05, 1.15], [1318.51, 1.05, 1.15], [1567.98, 1.05, 1.15]
+      ];
+      var selfSfx = this;
+      notes.forEach(function(n) {
+        selfSfx.tone(n[0], "sawtooth", n[2], 0.16, n[1]);
+        selfSfx.tone(n[0], "triangle", n[2], 0.22, n[1]);
+      });
+    },
         cardFlip: function(rarity) {
       if (rarity === "GOD") {
         this.noise(0.25, 0.25, 0, 2600);
@@ -7261,9 +8488,9 @@ window.addEventListener("error", function(ev) {
     document.getElementById("pack-result-area").innerHTML = "";
     document.getElementById("stage-after-buttons").style.display = "none";
 
-    visual.className = "real-pack ready-to-tear" + (selectedPackNo === 2 ? " vol2" : (selectedPackNo === 3 ? " vol3" : (selectedPackNo === 4 ? " vol4" : (selectedPackNo === 5 ? " vol5" : ""))));
-    emblem.innerText = selectedPackNo === 1 ? "🌐" : (selectedPackNo === 2 ? "🔥" : (selectedPackNo === 3 ? "🎬" : (selectedPackNo === 4 ? "🎮" : "📱")));
-    title.innerText = (selectedPackNo === 1 ? "VOL.1 BASIC" : (selectedPackNo === 2 ? "VOL.2 CHAOS" : (selectedPackNo === 3 ? "VOL.3 ANIME" : (selectedPackNo === 4 ? "VOL.4 GAME" : "VOL.5 SOSHAGE")))) + (packCount === 10 ? " ×10連" : "");
+    visual.className = "real-pack ready-to-tear" + (selectedPackNo === 2 ? " vol2" : (selectedPackNo === 3 ? " vol3" : (selectedPackNo === 4 ? " vol4" : (selectedPackNo === 5 ? " vol5" : (selectedPackNo === 6 ? " vol6" : (selectedPackNo === 7 ? " vol7" : ""))))));
+    emblem.innerText = selectedPackNo === 1 ? "🌐" : (selectedPackNo === 2 ? "🔥" : (selectedPackNo === 3 ? "🎬" : (selectedPackNo === 4 ? "🎮" : (selectedPackNo === 5 ? "📱" : (selectedPackNo === 6 ? "🤖" : "👻")))));
+    title.innerText = (selectedPackNo === 1 ? "VOL.1 BASIC" : (selectedPackNo === 2 ? "VOL.2 CHAOS" : (selectedPackNo === 3 ? "VOL.3 ANIME" : (selectedPackNo === 4 ? "VOL.4 GAME" : (selectedPackNo === 5 ? "VOL.5 SOSHAGE" : (selectedPackNo === 6 ? "VOL.6 AI & TECH" : "VOL.7 URBAN LEGEND")))))) + (packCount === 10 ? " ×10連" : "");
     sub.innerText = packCount === 10 ? "計50枚入り / SR以上1枚確定！" : "5枚入り / R以上1枚確定";
     bar.style.width = "0%";
     hint.innerText = "✂️ ここを右へスワイプ！";
@@ -7389,19 +8616,11 @@ window.addEventListener("error", function(ev) {
   // 激アツ演出ルーレット（全10パターン：既存6種 + BSoD再起動 / 通知万バズ / 次回予告 / ぬるぽ→ガッ！）
   // =========================================================================
   function pickCutinType(rarity) {
-    var r = Math.random() * 100;
     if (rarity === "GOD") {
-      if (r < 18) return "bsod";
-      if (r < 34) return "jikai";
-      if (r < 48) return "notif";
-      if (r < 60) return "nurupo";
-      if (r < 74) return "bigbang";
-      if (r < 84) return "blackout";
-      if (r < 90) return "slot";
-      if (r < 94) return "crash";
-      if (r < 97) return "trend";
-      return "pachinko";
-    } else {
+      return "gaisen";
+    }
+    var r = Math.random() * 100;
+    if (false) {
       if (r < 15) return "bsod";
       if (r < 30) return "notif";
       if (r < 45) return "jikai";
@@ -7419,7 +8638,7 @@ window.addEventListener("error", function(ev) {
     var overlay = document.getElementById("pachinko-overlay");
     var scenes = [
       "scene-pachinko", "scene-crash", "scene-slot", "scene-trend", "scene-bigbang", "scene-blackout",
-      "scene-bsod", "scene-notif", "scene-jikai", "scene-nurupo"
+      "scene-bsod", "scene-notif", "scene-jikai", "scene-nurupo", "scene-gaisen"
     ];
     scenes.forEach(function(id) {
       var el = document.getElementById(id);
@@ -7430,6 +8649,93 @@ window.addEventListener("error", function(ev) {
 
     var isGod = (rarity === "GOD");
     var type = forceType || pickCutinType(rarity);
+
+    if (type === "gaisen" && !isGod) {
+      type = "blackout";
+    }
+
+    if (type === "gaisen") {
+      // 11. 🏛️ 凱旋GODフリーズ演出（GODカード専用・完全手動押下式：左→中→右を押すまで進まない）
+      var scGaisen = document.getElementById("scene-gaisen");
+      var gPrompt = document.getElementById("gaisen-prompt-text");
+      var gSubPrompt = document.getElementById("gaisen-sub-hint");
+      var gCharG = document.getElementById("gaisen-char-g");
+      var gCharO = document.getElementById("gaisen-char-o");
+      var gCharD = document.getElementById("gaisen-char-d");
+      var gTemple = document.getElementById("gaisen-temple-finale");
+      var gLogo = document.getElementById("gaisen-final-logo");
+
+      scGaisen.className = "effect-scene gaisen-bg active";
+      gPrompt.innerText = "";
+      gSubPrompt.innerText = "……ブラックアウト。";
+      gCharG.classList.remove("shown");
+      gCharO.classList.remove("shown");
+      gCharD.classList.remove("shown");
+      gTemple.classList.remove("shown");
+      if (gLogo) gLogo.innerText = "GOD";
+
+      PackSFX.gaisenBlackout();
+
+      // gaisenStep: -1 = 暗転直後待機, 0 = 左待ち, 1 = 中待ち, 2 = 右待ち, 3 = 揃い演出中, 4 = 完了
+      var gaisenStep = -1;
+      var gaisenFinished = false;
+
+      function advanceGaisenStep() {
+        if (gaisenFinished) return;
+        if (gaisenStep === 0) {
+          gaisenStep = 1;
+          PackSFX.gaisenStopReel(0);
+          gCharG.classList.add("shown");
+          gPrompt.innerText = "中を押してください";
+          gSubPrompt.innerText = "【第1停止：G 降臨！】画面をタップして中を停止";
+        } else if (gaisenStep === 1) {
+          gaisenStep = 2;
+          PackSFX.gaisenStopReel(1);
+          gCharO.classList.add("shown");
+          gPrompt.innerText = "右を押してください";
+          gSubPrompt.innerText = "【第2停止：O 降臨！】画面をタップして右を停止";
+        } else if (gaisenStep === 2) {
+          gaisenStep = 3;
+          scGaisen.onclick = null;
+          PackSFX.gaisenStopReel(2);
+          gCharD.classList.add("shown");
+          gPrompt.innerText = "";
+          gSubPrompt.innerText = "【第3停止：G・O・D 揃い！！】";
+
+          setTimeout(function() {
+            if (gaisenFinished) return;
+            gaisenStep = 4;
+            gaisenFinished = true;
+            PackSFX.gaisenGodDescend();
+            overlay.classList.add("quake-anim");
+            gTemple.classList.add("shown");
+
+            setTimeout(function() {
+              overlay.classList.remove("quake-anim");
+              overlay.style.display = "none";
+              overlay.style.pointerEvents = "none";
+              if (typeof onComplete === "function") onComplete();
+            }, 2350);
+          }, 550);
+        }
+      }
+
+      scGaisen.onclick = function() {
+        if (gaisenStep >= 0 && gaisenStep <= 2) {
+          advanceGaisenStep();
+        }
+      };
+
+      // 0.85秒の完全ブラックアウト後に「左を押してください」を表示し、以降はユーザーが押すまで待機
+      setTimeout(function() {
+        if (gaisenFinished) return;
+        gaisenStep = 0;
+        gPrompt.innerText = "左を押してください";
+        gSubPrompt.innerText = "画面をタップして左を停止";
+      }, 850);
+
+      return;
+    }
 
     if (type === "bsod") {
       // 7. 💻 ブルースクリーン（BSoD）→ 強制再起動演出
@@ -8047,6 +9353,16 @@ window.addEventListener("error", function(ev) {
     cleanupDeadMemes: function() { return cleanupDeadMemes(); }
   };
 
+  function isAdminDeckUnlocked() {
+    if (window.__adminPanelUnlocked) return true;
+    if (userData && Array.isArray(userData.unlockedTitles) && userData.unlockedTitles.indexOf("admin") !== -1) return true;
+    if (userData && userData.collection) {
+      var hasAdminCard = ALL_CARDS.some(function(c) { return c.isAdminOnly && (userData.collection[c.id] || 0) > 0; });
+      if (hasAdminCard) return true;
+    }
+    return false;
+  }
+
   function populateBattleDeckSelect() {
     var selectEl = document.getElementById("battle-deck-select");
     var prevVal = selectEl.value;
@@ -8060,10 +9376,13 @@ window.addEventListener("error", function(ev) {
       selectEl.appendChild(opt);
     });
 
+    var allowAdminDeck = isAdminDeckUnlocked();
     Object.keys(RENTAL_DECKS).forEach(function(key) {
+      var rd = RENTAL_DECKS[key];
+      if (rd.isAdminSecret && !allowAdminDeck) return;
       var opt = document.createElement("option");
       opt.value = key;
-      opt.innerText = RENTAL_DECKS[key].label;
+      opt.innerText = rd.label;
       selectEl.appendChild(opt);
     });
 
@@ -8136,6 +9455,7 @@ window.addEventListener("error", function(ev) {
     container.innerHTML = "";
     Object.keys(CPU_BOSSES).forEach(function(key) {
       var boss = CPU_BOSSES[key];
+      if (boss.isStreakOnly) return;
       var btn = document.createElement("button");
       btn.className = "boss-item-btn" + (key === "god_admin" ? " boss-god" : (key === "yaju_alliance" ? " boss-hard" : ""));
       btn.innerHTML =
@@ -8160,6 +9480,7 @@ window.addEventListener("error", function(ev) {
     var p1Deck = getSelectedDeckCards();
     if (!p1Deck) return;
     state.mode = "cpu";
+    state.isStreakMode = false;
     state.currentBoss = boss;
 
     var cpuCards = [];
@@ -8173,7 +9494,7 @@ window.addEventListener("error", function(ev) {
         .sort(function() { return Math.random() - 0.5; });
     } else {
       var pool = [];
-      ALL_CARDS.filter(function(c) { return c.rarity !== "GOD" && !c.isAdminOnly; }).forEach(function(c) { pool.push(c.id, c.id); });
+      ALL_CARDS.filter(function(c) { return c.rarity !== "GOD" && !c.isAdminOnly && !c.isStreakReward; }).forEach(function(c) { pool.push(c.id, c.id); });
       pool.sort(function() { return Math.random() - 0.5; });
       cpuCards = pool.slice(0, DECK_SIZE).map(function(id) {
         return JSON.parse(JSON.stringify(ALL_CARDS.find(function(c) { return c.id === id; })));
@@ -8192,14 +9513,14 @@ window.addEventListener("error", function(ev) {
 
   _on("btn-mode-local", "click", function() {
     var p1Deck = getSelectedDeckCards(); if (!p1Deck) return;
-    state.mode = "local"; state.currentBoss = null;
+    state.mode = "local"; state.isStreakMode = false; state.currentBoss = null;
     var p2Cards = RENTAL_DECKS.rental_yaju.ids.map(function(id) { return JSON.parse(JSON.stringify(ALL_CARDS.find(function(c) { return c.id === id; }))); }).sort(function() { return Math.random() - 0.5; });
     startMatch(p1Deck, { label: "プレイヤー2デッキ", cards: p2Cards }, "プレイヤー2");
   });
 
   _on("btn-mode-online", "click", function() {
     var myDeck = getSelectedDeckCards(); if (!myDeck) return;
-    state.mode = "online"; state.currentBoss = null; p1OnlineDeck = myDeck;
+    state.mode = "online"; state.isStreakMode = false; state.currentBoss = null; p1OnlineDeck = myDeck;
     document.getElementById("step-mode").style.display = "none";
     document.getElementById("step-online").style.display = "block";
     document.getElementById("random-matching-box").style.display = "none";
@@ -9221,7 +10542,7 @@ window.addEventListener("error", function(ev) {
   initFriendSystem();
   renderPlaymatSelectors();
 
-  function startMatch(p1Deck, p2Deck, p2Name, p2StartHp, bossQuote) {
+  function startMatch(p1Deck, p2Deck, p2Name, p2StartHp, bossQuote, p1StartHp) {
     addMissionStat("battles", 1);
     var myName = userData.playerName || DEFAULT_PLAYER_NAME;
     state.turn = 1; state.activeSide = "p1";
@@ -9235,19 +10556,24 @@ window.addEventListener("error", function(ev) {
         yaju_alliance: "chaos",
         rta_master: "grass",
         whale_ranker: "enjo",
+        omega_ai: "chaos",
+        scp_director: "chaos",
+        streak_overlord: "god",
         god_admin: "god"
       };
       p2Playmat = bossMats[state.currentBoss.id] || "chaos";
     }
     var p1TitleId = (p1Deck && p1Deck.titleId !== undefined) ? p1Deck.titleId : (userData.equippedTitle || "");
     var p2TitleId = (p2Deck && p2Deck.titleId !== undefined) ? p2Deck.titleId : "";
-    if (state.mode === "cpu" && state.currentBoss && state.currentBoss.id === "god_admin") {
-      p2TitleId = "admin";
+    if (state.mode === "cpu" && state.currentBoss) {
+      if (state.currentBoss.id === "god_admin") p2TitleId = "admin";
+      if (state.currentBoss.id === "streak_overlord") p2TitleId = "streak100";
     }
     state.activeTrend = null;
     state.pendingEffectTarget = null;
     state.selectedAttackerIndex = null;
-    state.p1 = { name: myName, label: p1Deck.label, playmat: p1Playmat, titleId: p1TitleId, hp: 20, maxGiga: 1, giga: 1, deck: p1Deck.cards, hand: [], field: [], traps: [] };
+    var initP1Hp = (typeof p1StartHp === "number" && p1StartHp > 0) ? Math.min(20, p1StartHp) : 20;
+    state.p1 = { name: myName, label: p1Deck.label, playmat: p1Playmat, titleId: p1TitleId, hp: initP1Hp, maxGiga: 1, giga: 1, deck: p1Deck.cards, hand: [], field: [], traps: [] };
     state.p2 = { name: p2Name, label: p2Deck.label, playmat: p2Playmat, titleId: p2TitleId, hp: p2StartHp || 20, maxGiga: 1, giga: 1, deck: p2Deck.cards, hand: [], field: [], traps: [] };
     showScreen("game-screen"); document.getElementById("log").innerHTML = "";
     for (var i = 0; i < 4; i++) { drawCard("p1"); drawCard("p2"); }
@@ -9423,7 +10749,17 @@ window.addEventListener("error", function(ev) {
     var opp = state[sideKey === "p1" ? "p2" : "p1"];
     if (!self || !opp) return;
 
-    if (fusedCard.id === "fused_god_account") {
+    if (fusedCard.id === "fused_autonomous_swarm") {
+      fusedCard.shield = true;
+      opp.field.forEach(function(m) { dealDamageToMeme(m, 2); });
+      cleanupDeadMemes();
+      drawCard(sideKey); drawCard(sideKey);
+      log("🤖 【合体効果】自律型AIエージェント群！無敵バリア＆相手全体に2ダメージ＆2枚ドロー！");
+    } else if (fusedCard.id === "fused_metaverse_god") {
+      self.field.forEach(function(m) { m.atk += 2; });
+      self.hp = Math.min(20, self.hp + 5);
+      log("👑 【合体効果】メタバースの支配者！味方全体の攻撃力+2＆メンタル5回復！");
+    } else if (fusedCard.id === "fused_god_account") {
       fusedCard.shield = true;
       self.giga = Math.min(self.maxGiga, self.giga + 2);
       drawCard(sideKey); drawCard(sideKey);
@@ -9654,6 +10990,8 @@ window.addEventListener("error", function(ev) {
     if (state.activeTrend) {
       if (state.activeTrend.id === "trend_enjo_fire") bonus += 2;
       if (state.activeTrend.id === "trend_pickup_up" && meme.era === "ソシャゲ") bonus += 2;
+      if (state.activeTrend.id === "trend_deepfake_chaos" && meme.era === "AI・テック") bonus += 2;
+      if (state.activeTrend.id === "trend_midnight_stream" && meme.era === "都市伝説") bonus += 2;
     }
     return Math.max(0, (meme.atk || 0) + bonus);
   }
@@ -9684,13 +11022,74 @@ window.addEventListener("error", function(ev) {
       if (!trap) continue;
       var fired = false;
 
-      if (eventType === "direct_attack" && trap.id === "trap_block_report") {
+      if (eventType === "summon" && trap.id === "admin_firewall_trap" && payload && payload.card) {
+        fired = true;
+        var fIdx = actor.field.indexOf(payload.card);
+        if (fIdx !== -1) actor.field.splice(fIdx, 1);
+        drawCard(defenderSide); drawCard(defenderSide);
+        log("🧱 【ADMIN伏せ発動】運営鉄壁ファイアウォール！「" + payload.card.name + "」を即消滅＆2枚ドロー！");
+      } else if (eventType === "direct_attack" && trap.id === "admin_counter_ban_trap") {
+        fired = true;
+        cancelled = true;
+        actor.field = [];
+        actor.hp -= 10;
+        log("🚨 【ADMIN伏せ発動】不正アクセス即遮断！直接攻撃無効化＋相手盤面全消滅＋相手本体に10ダメージ！");
+      } else if (eventType === "direct_attack" && trap.id === "trap_block_report") {
         fired = true;
         cancelled = true;
         if (payload && payload.attacker) {
-          var aIdx = actor.field.indexOf(payload.attacker);
-          if (aIdx !== -1) actor.field.splice(aIdx, 1);
-          log("🚫 【伏せ構文発動】「ブロック＆通報」！" + payload.attacker.name + "の直接攻撃を無効化し破壊した！");
+          payload.attacker.atk = Math.max(0, payload.attacker.atk - 2);
+          payload.attacker.freshness -= 1;
+          actor.field = actor.field.filter(function(m) { return m.freshness > 0; });
+          log("🚫 【伏せ構文発動】「ブロック＆通報」！" + payload.attacker.name + "の直接攻撃を無効化し、攻撃力-2＆鮮度-1！");
+        }
+      } else if (eventType === "spell" && trap.id === "trap_cursed_url") {
+        fired = true;
+        cancelled = true;
+        if (actor.hand.length > 0) {
+          actor.hand.splice(Math.floor(Math.random() * actor.hand.length), 1);
+        }
+        log("🔗 【伏せ構文発動】「見てはいけないURL」！構文を無効化し、" + actor.name + "の手札1枚をブラクラ消滅させた！");
+      } else if (eventType === "direct_attack" && trap.id === "trap_mary_phone") {
+        fired = true;
+        cancelled = true;
+        if (payload && payload.attacker) {
+          var mIdx = actor.field.indexOf(payload.attacker);
+          if (mIdx !== -1) actor.field.splice(mIdx, 1);
+        }
+        actor.hp -= 2;
+        log("📞 【伏せ構文発動】「メリーさんの電話」！直接攻撃を無効化し攻撃ミーム消滅＋本体に2ダメージ！");
+      } else if (eventType === "summon" && trap.id === "streak_60_counter" && payload && payload.card) {
+        fired = true;
+        var s60Idx = actor.field.indexOf(payload.card);
+        if (s60Idx !== -1) actor.field.splice(s60Idx, 1);
+        actor.hp -= 3;
+        log("⚡ 【伏せ構文発動】「完全論破カウンター構文」！召喚された「" + payload.card.name + "」を即消滅＋本体に3ダメージ！");
+      } else if (eventType === "summon" && trap.id === "trap_cognitohazard" && payload && payload.card) {
+        fired = true;
+        payload.card.freshness = 1;
+        payload.card.atk = Math.max(0, (payload.card.atk || 0) - 2);
+        log("🌀 【伏せ構文発動】「認識災害ミーム」！「" + payload.card.name + "」の鮮度を1にし攻撃力-2！");
+      } else if (eventType === "direct_attack" && trap.id === "trap_copyright_ai") {
+        fired = true;
+        cancelled = true;
+        defender.hp = Math.min(20, defender.hp + 2);
+        log("🛡️ 【伏せ構文発動】「無断学習ブロッカー」！直接攻撃を無効化しメンタル2回復！");
+      } else if (eventType === "spell" && trap.id === "trap_captcha_robot") {
+        fired = true;
+        actor.giga = 0;
+        drawCard(defenderSide);
+        log("🤖 【伏せ構文発動】「私はロボットではありません」！" + actor.name + "の残りギガを0にし、1枚ドロー！");
+      } else if (eventType === "summon" && trap.id === "trap_prompt_injection" && payload && payload.card) {
+        fired = true;
+        var stolenAtk = Math.min(2, payload.card.atk || 0);
+        payload.card.atk = Math.max(0, (payload.card.atk || 0) - 2);
+        if (defender.field.length > 0 && stolenAtk > 0) {
+          var ally = defender.field[Math.floor(Math.random() * defender.field.length)];
+          ally.atk += stolenAtk;
+          log("💉 【伏せ構文発動】「プロンプトインジェクション」！「" + payload.card.name + "」の攻撃力を" + stolenAtk + "奪い「" + ally.name + "」に付与！");
+        } else {
+          log("💉 【伏せ構文発動】「プロンプトインジェクション」！「" + payload.card.name + "」の攻撃力-2！");
         }
       } else if (eventType === "spell" && trap.id === "trap_gyotaku") {
         fired = true;
@@ -9793,7 +11192,12 @@ window.addEventListener("error", function(ev) {
         self.giga -= card.cost; self.hand.splice(handIndex, 1);
         self.usedSpellThisTurn = true;
         if (isPlayerAction) addMissionStat("spells", 1);
-        actionLog = "📈 " + self.name + "がトレンド「" + card.name + "」を発生させた！";
+        if (card.id === "admin_maintenance_trend") {
+          opp.field = [];
+          actionLog = "🚧 " + self.name + "が【ADMINトレンド】緊急メンテナンス突入！相手盤面を強制全消滅！";
+        } else {
+          actionLog = "📈 " + self.name + "がトレンド「" + card.name + "」を発生させた！";
+        }
         applyTrendCard(state.activeSide, card);
       } else if (card.type === "trap") {
         if (!Array.isArray(self.traps)) self.traps = [];
@@ -10018,17 +11422,44 @@ window.addEventListener("error", function(ev) {
     if (p.maxGiga > gigaCap) p.maxGiga = gigaCap;
     p.giga = p.maxGiga;
     drawCard(who);
-    if (state.activeTrend && state.activeTrend.id === "trend_algo_bug") {
+    if (state.activeTrend && state.activeTrend.id === "admin_maintenance_trend") {
+      p.maxGiga = 10; p.giga = 10;
+      drawCard(who); drawCard(who); drawCard(who);
+      log("🚧 【ADMINトレンド：緊急メンテナンス】ギガ10＆3枚ドロー！");
+    }
+    if (state.activeTrend && (state.activeTrend.id === "trend_algo_bug" || state.activeTrend.id === "trend_deepfake_chaos")) {
       drawCard(who);
-      log("📱 【トレンド：おすすめ欄バグ】追加で1枚ドロー！");
+      log("📱 【トレンド効果】追加で1枚ドロー！");
+    }
+    if (state.activeTrend && state.activeTrend.id === "trend_ai_art_war") {
+      if (p.hand.length > 0) p.hand.splice(Math.floor(Math.random() * p.hand.length), 1);
+      drawCard(who);
+      log("🎨 【トレンド：AIイラスト絵柄論争】手札1枚を入れ替えて追加ドロー！");
     }
     if (state.activeTrend && state.activeTrend.id === "trend_pickup_up") {
       p.hp = Math.min(20, p.hp + 1);
     }
-    var midnightEras = ["2ch", "ニコニコ", "例のアレ", "ソシャゲ"];
+    if (state.activeTrend && state.activeTrend.id === "trend_midnight_stream") {
+      if (p.field.length > 0) {
+        var spook = p.field[Math.floor(Math.random() * p.field.length)];
+        spook.freshness--;
+      }
+      log("🕯️ 【トレンド：深夜2時の心霊生配信】怪異の気配で鮮度減少＆都市伝説ATK+2！");
+    }
+    if (state.activeTrend && state.activeTrend.id === "trend_liminal_space") {
+      p.hp = Math.min(20, p.hp + 1);
+    }
+    if (state.activeTrend && state.activeTrend.id === "trend_chain_mail" && p.hand.length >= 3) {
+      p.hp -= 1;
+      log("✉️ 【トレンド：不幸の手紙拡散チェーン】手札3枚以上のためメンタルに1ダメージ！");
+    }
+    var midnightEras = ["2ch", "ニコニコ", "例のアレ", "ソシャゲ", "AI・テック"];
     p.field.forEach(function(m) {
       m.isBuzz = false;
       m.canAttack = true;
+      if (state.activeTrend && state.activeTrend.id === "trend_gpu_shortage" && m.era === "AI・テック") {
+        m.hp += 1;
+      }
       var skipDecay = state.activeTrend && state.activeTrend.id === "trend_midnight" && midnightEras.indexOf(m.era) !== -1;
       if (!skipDecay) m.freshness--;
       if (state.activeTrend && state.activeTrend.id === "trend_enjo_fire") m.freshness--;
@@ -10044,7 +11475,38 @@ window.addEventListener("error", function(ev) {
 
   function triggerBossPassive(boss) {
     var cpu = state.p2;
-    if (boss.id === "whale_ranker") {
+    if (boss.id === "streak_overlord") {
+      cpu.hp = Math.min(35, cpu.hp + 1);
+      if (cpu.field.length > 0) {
+        var ovBuff = cpu.field[Math.floor(Math.random() * cpu.field.length)];
+        ovBuff.atk += 2;
+        log("🌌 【最終試練】絶対領域：絶対支配者のHP+1＆「" + ovBuff.name + "」の攻撃力+2！");
+      }
+    }
+    if (boss.id === "scp_director") {
+      if (state.p1.field.length > 0) {
+        var p1Victim = state.p1.field[Math.floor(Math.random() * state.p1.field.length)];
+        p1Victim.freshness--;
+        if (p1Victim.freshness <= 0) state.p1.field.splice(state.p1.field.indexOf(p1Victim), 1);
+      }
+      var ulUnits = cpu.field.filter(function(m) { return m.era === "都市伝説"; });
+      if (ulUnits.length > 0) {
+        var ulBuff = ulUnits[Math.floor(Math.random() * ulUnits.length)];
+        ulBuff.atk += 1;
+        log("👁️‍🗨️ 【ボス特性】認識災害フィールド：プレイヤー盤面の鮮度-1＆「" + ulBuff.name + "」の攻撃力+1！");
+      }
+    }
+    if (boss.id === "omega_ai") {
+      var aiUnits = cpu.field.filter(function(m) { return m.era === "AI・テック"; });
+      var p1MaxAtk = state.p1.field.reduce(function(mx, m) { return Math.max(mx, getEffectiveAtk(m)); }, 0);
+      if (aiUnits.length > 0 && p1MaxAtk > 0) {
+        var learner = aiUnits[Math.floor(Math.random() * aiUnits.length)];
+        if (learner.atk < p1MaxAtk) {
+          learner.atk = p1MaxAtk;
+          log("🧠 【ボス特性】ディープラーニング：「" + learner.name + "」があなたの戦力を学習し攻撃力" + p1MaxAtk + "になった！");
+        }
+      }
+    } else if (boss.id === "whale_ranker") {
       var soshageTargets = cpu.field.filter(function(m) { return m.era === "ソシャゲ"; });
       if (soshageTargets.length > 0) {
         var st = soshageTargets[Math.floor(Math.random() * soshageTargets.length)];
@@ -10209,9 +11671,282 @@ window.addEventListener("error", function(ev) {
     render();
   }
 
+  // ================= 100連勝サバイバル（完全一発勝負）システム =================
+  var STREAK_REWARD_MAP = {
+    10: "streak_10_scout",
+    20: "streak_20_firewall",
+    30: "streak_30_debater",
+    40: "streak_40_reload",
+    50: "streak_50_gatekeeper",
+    60: "streak_60_counter",
+    70: "streak_70_miracle",
+    80: "streak_80_emperor",
+    90: "streak_90_chronos",
+    100: "streak_100_absolute"
+  };
+
+  function getStreakOpponentForBattle(battleNo) {
+    // 100戦目：専用裏ラスボス
+    if (battleNo === 100 && CPU_BOSSES.streak_overlord) {
+      return { boss: CPU_BOSSES.streak_overlord, name: CPU_BOSSES.streak_overlord.name, hp: CPU_BOSSES.streak_overlord.startHp, quote: CPU_BOSSES.streak_overlord.introQuote, deckIds: CPU_BOSSES.streak_overlord.ids, label: CPU_BOSSES.streak_overlord.deckLabel };
+    }
+    // 10戦ごとの門番ボス（10, 20, 30, 40, 50, 60, 70, 80, 90戦目）
+    var gateBossKeys = ["normal_netizen", "niconico_elder", "enjo_streamer", "rta_master", "yaju_alliance", "whale_ranker", "omega_ai", "scp_director", "god_admin"];
+    if (battleNo % 10 === 0) {
+      var gIdx = Math.min(gateBossKeys.length - 1, Math.floor(battleNo / 10) - 1);
+      var gBoss = CPU_BOSSES[gateBossKeys[gIdx]] || CPU_BOSSES.god_admin;
+      var gateName = "【" + battleNo + "戦目・門番】" + gBoss.name;
+      return { boss: gBoss, name: gateName, hp: gBoss.startHp, quote: gBoss.introQuote, deckIds: gBoss.ids, label: gBoss.deckLabel };
+    }
+    // 通常戦（1〜99戦目の非10倍数）：進行度に応じてデッキ難易度上昇
+    var rentalKeys = Object.keys(RENTAL_DECKS);
+    if (battleNo < 30) {
+      var rk1 = rentalKeys[(battleNo - 1) % rentalKeys.length];
+      var rd1 = RENTAL_DECKS[rk1];
+      return { boss: null, name: "【" + battleNo + "戦目】ネット挑戦者 #" + battleNo, hp: 20, quote: null, deckIds: rd1.ids, label: rd1.label };
+    } else if (battleNo < 70) {
+      var rk2 = rentalKeys[(battleNo * 3) % rentalKeys.length];
+      var rd2 = RENTAL_DECKS[rk2];
+      return { boss: null, name: "【" + battleNo + "戦目】猛者レスバ民 #" + battleNo, hp: 22, quote: "「" + (battleNo - 1) + "連勝中か…ここで止めてやる！」", deckIds: rd2.ids, label: rd2.label };
+    } else {
+      var hardBossKeys = ["yaju_alliance", "rta_master", "whale_ranker", "omega_ai", "scp_director", "god_admin"];
+      var hb = CPU_BOSSES[hardBossKeys[battleNo % hardBossKeys.length]];
+      return { boss: hb, name: "【" + battleNo + "戦目・強豪】" + hb.name, hp: Math.min(30, hb.startHp), quote: hb.introQuote, deckIds: hb.ids, label: hb.deckLabel };
+    }
+  }
+
+  function renderStreakModal() {
+    var bestEl = document.getElementById("streak-best-val");
+    if (bestEl) bestEl.innerText = (userData.bestStreak || 0) + " 連勝";
+    var resumeBox = document.getElementById("streak-resume-box");
+    var startBtn = document.getElementById("btn-streak-start-new");
+    if (userData.streakRun && userData.streakRun.wins > 0 && userData.streakRun.wins < 100) {
+      if (resumeBox) {
+        resumeBox.style.display = "block";
+        document.getElementById("streak-resume-info").innerText =
+          "現在 " + userData.streakRun.wins + " 連勝中（次：第 " + (userData.streakRun.wins + 1) + " 戦目 / 残りメンタルHP: " + userData.streakRun.hp + "/20）";
+      }
+      if (startBtn) startBtn.innerText = "🔄 最初から挑戦する（現在の連勝はリセット）";
+    } else {
+      if (resumeBox) resumeBox.style.display = "none";
+      if (startBtn) startBtn.innerText = "🔥 1戦目から挑戦開始！（一発勝負）";
+    }
+
+    var grid = document.getElementById("streak-milestones-grid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    Object.keys(STREAK_REWARD_MAP).forEach(function(k) {
+      var req = parseInt(k, 10);
+      var cid = STREAK_REWARD_MAP[req];
+      var card = ALL_CARDS.find(function(c) { return c.id === cid; });
+      if (!card) return;
+      var owned = (userData.collection[cid] || 0) > 0;
+      var item = document.createElement("div");
+      item.style.cssText = "background:" + (owned ? "rgba(0,255,136,0.12)" : "rgba(15,23,42,0.85)") + "; border:1px solid " + (owned ? "#00ff88" : "#334155") + "; border-radius:8px; padding:7px 9px; display:flex; align-items:center; justify-content:space-between; gap:8px; cursor:pointer;";
+      item.innerHTML =
+        '<div style="display:flex; align-items:center; gap:8px; min-width:0;">' +
+          '<span style="font-size:1.3rem;">' + card.icon + '</span>' +
+          '<div style="min-width:0;">' +
+            '<div style="font-size:0.75rem; color:#ffd32a; font-weight:bold;">🏆 ' + req + '連勝報酬 [' + card.rarity + ']</div>' +
+            '<div style="font-size:0.82rem; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + card.name + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<span style="font-size:0.74rem; font-weight:bold; padding:2px 7px; border-radius:999px; white-space:nowrap; background:' + (owned ? "#00ff88; color:#000;" : "#1e293b; color:#94a3b8;") + '">' +
+          (owned ? "✅ 獲得済" : "🔒 未獲得") +
+        '</span>';
+      item.addEventListener("click", function() {
+        if (typeof openCardDetailModal === "function") openCardDetailModal(card);
+      });
+      grid.appendChild(item);
+    });
+  }
+
+  function launchStreakBattle(runData) {
+    var battleNo = runData.wins + 1;
+    var deckCards = runData.deckIds
+      .map(function(id) {
+        var found = ALL_CARDS.find(function(c) { return c.id === id; });
+        return found ? JSON.parse(JSON.stringify(found)) : null;
+      })
+      .filter(Boolean)
+      .sort(function() { return Math.random() - 0.5; });
+    if (deckCards.length < DECK_SIZE) {
+      alert("デッキ枚数が不足しているため連勝を続行できません。");
+      return;
+    }
+    var oppSpec = getStreakOpponentForBattle(battleNo);
+    var cpuCards = oppSpec.deckIds
+      .map(function(id) {
+        var found = ALL_CARDS.find(function(c) { return c.id === id; });
+        return found ? JSON.parse(JSON.stringify(found)) : null;
+      })
+      .filter(Boolean)
+      .sort(function() { return Math.random() - 0.5; });
+
+    state.mode = "cpu";
+    state.isStreakMode = true;
+    state.currentBoss = oppSpec.boss || null;
+    var modal = document.getElementById("streak-survival-modal");
+    if (modal) { modal.style.display = "none"; modal.style.pointerEvents = "none"; }
+
+    startMatch(
+      { label: runData.deckLabel, cards: deckCards, playmat: runData.playmat || userData.playmat || "default", titleId: userData.equippedTitle || "" },
+      { label: oppSpec.label, cards: cpuCards },
+      oppSpec.name,
+      oppSpec.hp,
+      oppSpec.quote,
+      runData.hp
+    );
+  }
+
+  window.openStreakModal = function() {
+    try { renderStreakModal(); } catch (e) { console.error("renderStreakModal error:", e); }
+    var modal = document.getElementById("streak-survival-modal");
+    if (modal) {
+      modal.style.display = "flex";
+      modal.style.pointerEvents = "auto";
+    }
+  };
+
+  window.closeStreakModal = function() {
+    var modal = document.getElementById("streak-survival-modal");
+    if (modal) {
+      modal.style.display = "none";
+      modal.style.pointerEvents = "none";
+    }
+  };
+
+  window.resumeStreakRun = function() {
+    if (!userData.streakRun || userData.streakRun.wins <= 0) return;
+    launchStreakBattle(userData.streakRun);
+  };
+
+  window.startNewStreakRun = function() {
+    if (userData.streakRun && userData.streakRun.wins > 0) {
+      if (!confirm("現在 " + userData.streakRun.wins + " 連勝中の中断データがあります。リセットして1戦目からやり直しますか？")) return;
+    }
+    var sel = getSelectedDeckCards();
+    if (!sel) return;
+    var newRun = {
+      wins: 0,
+      hp: 20,
+      deckIds: sel.cards.map(function(c) { return c.id; }),
+      deckLabel: sel.label,
+      playmat: sel.playmat || userData.playmat || "default"
+    };
+    userData.streakRun = newRun;
+    saveUserData();
+    launchStreakBattle(newRun);
+  };
+
+  _on("btn-mode-streak", "click", window.openStreakModal);
+  _on("btn-close-streak-modal", "click", window.closeStreakModal);
+  _on("btn-streak-resume", "click", window.resumeStreakRun);
+  _on("btn-streak-start-new", "click", window.startNewStreakRun);
+
+  _on("btn-battle-surrender", "click", function() {
+    if (state.isStreakMode) {
+      var curWins = (userData.streakRun && userData.streakRun.wins) ? userData.streakRun.wins : 0;
+      if (!confirm("⚠️ 100連勝サバイバルは一発勝負です！\nここでギブアップすると現在の " + curWins + " 連勝は即リセットされます。本当にギブアップしますか？")) return;
+      state.isStreakMode = false;
+      userData.streakRun = null;
+      saveUserData();
+      BattleSFX.lose();
+      alert("💀 ギブアップにより連勝記録がリセットされました（記録：" + curWins + "連勝）。");
+      showScreen("home-screen");
+    } else {
+      if (!confirm("対戦を降参してホーム画面に戻りますか？")) return;
+      state.isStreakMode = false;
+      showScreen("home-screen");
+    }
+  });
+
   function checkGameOver() {
     var didPlayerWin = (state.mode === "online" && state.myRole === "p2") ? (state.p1.hp <= 0) : (state.p2.hp <= 0);
     var didPlayerLose = (state.mode === "online" && state.myRole === "p2") ? (state.p2.hp <= 0) : (state.p1.hp <= 0);
+
+    // 100連勝サバイバル専用決着処理
+    if (state.isStreakMode && userData.streakRun) {
+      if (state.p2.hp <= 0) {
+        addMissionStat("wins", 1);
+        BattleSFX.win();
+        var newWins = (userData.streakRun.wins || 0) + 1;
+        var carriedHp = Math.min(20, Math.max(1, state.p1.hp) + 6);
+        var bpGain = 150 + newWins * 10;
+        userData.points += bpGain;
+        if (newWins > (userData.bestStreak || 0)) {
+          userData.bestStreak = newWins;
+        }
+
+        var milestoneMsg = "";
+        var rewardCardId = STREAK_REWARD_MAP[newWins];
+        if (rewardCardId) {
+          userData.collection[rewardCardId] = (userData.collection[rewardCardId] || 0) + 1;
+          var rCard = ALL_CARDS.find(function(c) { return c.id === rewardCardId; });
+          if (rCard) {
+            milestoneMsg = "\n\n🎁 【" + newWins + "連勝達成ボーナス】\n限定カード「" + rCard.icon + " " + rCard.name + "（" + rCard.rarity + "）」を獲得しました！";
+          }
+        }
+
+        if (newWins >= 100) {
+          if (!userData.unlockedTitles.includes("streak100")) {
+            userData.unlockedTitles.push("streak100");
+          }
+          userData.streakRun = null;
+          state.isStreakMode = false;
+          saveUserData();
+          setTimeout(function() {
+            alert(
+              "🏆🎊 【祝・100連勝完全制覇！！】 🎊🏆\n" +
+              "100戦目の最終試練を突破し、完全制覇を達成しました！\n" +
+              "報酬：" + bpGain + " バズP ＋ 限定称号【インターネットの絶対神】獲得！" +
+              milestoneMsg
+            );
+            showScreen("home-screen");
+          }, 220);
+          return true;
+        }
+
+        userData.streakRun.wins = newWins;
+        userData.streakRun.hp = carriedHp;
+        saveUserData();
+
+        setTimeout(function() {
+          var goNext = confirm(
+            "🔥 【" + newWins + "連勝達成！】（自己ベスト: " + userData.bestStreak + "連勝）\n" +
+            "勝利報酬：" + bpGain + " バズP / メンタル回復後HP：" + carriedHp + "/20" +
+            milestoneMsg +
+            "\n\n▶「OK」でそのまま第 " + (newWins + 1) + " 戦目へ進む\n▶「キャンセル」で中断セーブしてホームへ戻る"
+          );
+          if (goNext) {
+            launchStreakBattle(userData.streakRun);
+          } else {
+            state.isStreakMode = false;
+            showScreen("home-screen");
+          }
+        }, 220);
+        return true;
+      }
+
+      if (state.p1.hp <= 0) {
+        BattleSFX.lose();
+        var finalWins = userData.streakRun.wins || 0;
+        userData.streakRun = null;
+        state.isStreakMode = false;
+        userData.points += 100;
+        saveUserData();
+        setTimeout(function() {
+          alert(
+            "💀 【100連勝サバイバル敗退…】\n" +
+            "一発勝負の掟により連勝記録がリセットされました。\n" +
+            "今回の記録：" + finalWins + " 連勝（自己ベスト：" + (userData.bestStreak || 0) + " 連勝）\n" +
+            "参加賞として 100 バズP を獲得しました。"
+          );
+          showScreen("home-screen");
+        }, 220);
+        return true;
+      }
+    }
 
     if (state.p2.hp <= 0) {
       if (didPlayerWin) { addMissionStat("wins", 1); BattleSFX.win(); } else { BattleSFX.lose(); }
@@ -10561,7 +12296,8 @@ window.addEventListener("error", function(ev) {
     var displayAtk = (card.type === "meme") ? getEffectiveAtk(card) : 0;
     var buzzBadge = flags.fusionReady ? '<div class="fusion-badge">🧬合体可能！</div>' : (card.isBuzz ? '<div class="buzz-badge">🔥バズ中(+1)</div>' : "");
     var shieldBadge = card.shield ? '<div class="shield-badge">🛡️無敵</div>' : "";
-    var artHtml = card.img ? '<img src="' + card.img + '" alt="' + card.name + '">' : card.icon;
+    var artSrc = card.img || (typeof window.getCardMemeArt === "function" ? window.getCardMemeArt(card) : "");
+    var artHtml = artSrc ? '<img src="' + artSrc + '" alt="' + card.name + '">' : card.icon;
     var statsHtml = card.type === "meme"
       ? '<div class="card-stats"><span>⚔️' + displayAtk + '</span><span>⏳鮮度:' + card.freshness + '</span><span>❤️' + card.hp + '</span></div>'
       : (card.type === "trend"
@@ -10669,7 +12405,7 @@ window.addEventListener("error", function(ev) {
       "pachinko-overlay", "god-summon-overlay", "news-modal", "name-edit-modal",
       "friend-modal", "friend-invite-modal",
       "card-detail-modal", "ur-reward-modal", "admin-modal", "pack-list-modal",
-      "fusion-guide-modal", "cutin-overlay", "pass-screen"
+      "fusion-guide-modal", "streak-survival-modal", "cutin-overlay", "pass-screen"
     ];
     try {
       updateHomeFriendAvatars();

@@ -5,6 +5,20 @@ const ALL_CARDS = [
   { id: "admin_ban_hammer", pack: 0, isAdminOnly: true, name: "【ADMIN】開発者の特権（BANハンマー）", type: "spell", era: "運営", rarity: "ADMIN", cost: 0, icon: "🔨", desc: "【管理者専用】相手場のミームを無敵バリアごと全消滅＆相手手札2枚破壊＆自分メンタル全回復・ギガ最大！" },
   { id: "admin_god_dev", pack: 0, isAdminOnly: true, name: "【ADMIN】作者の気まぐれ（仕様変更）", type: "meme", era: "運営", rarity: "ADMIN", cost: 1, atk: 99, hp: 99, freshness: 99, icon: "👑", desc: "【管理者専用】召喚時：相手の場のミームを全て奪い取り、自身に無敵バリア（🛡️）を付与して降臨！" },
   { id: "admin_debug_mode", pack: 0, isAdminOnly: true, name: "【ADMIN】デバッグモード起動", type: "spell", era: "運営", rarity: "ADMIN", cost: 0, icon: "💻", desc: "【管理者専用】山札から3枚ドローし、このターン中自分の手札すべてのコストを0にする！" },
+  { id: "admin_one_shot_kill", pack: 0, isAdminOnly: true, name: "【ADMIN】強制勝利コマンド（/win）", type: "spell", era: "運営", rarity: "ADMIN", cost: 0, icon: "⚡", desc: "【管理者専用】相手のメンタルに20ダメージを与え、1枚ドローする！" },
+  { id: "admin_rollback", pack: 0, isAdminOnly: true, name: "【ADMIN】サーバーロールバック（巻き戻し）", type: "spell", era: "運営", rarity: "ADMIN", cost: 0, icon: "⏪", desc: "【管理者専用】相手の手札と伏せ構文を全て消滅させ、自分のメンタルを20に完全回復！" },
+  { id: "admin_infinite_giga", pack: 0, isAdminOnly: true, name: "【ADMIN】無制限サーバー帯域（∞ギガ）", type: "spell", era: "運営", rarity: "ADMIN", cost: 0, icon: "♾️", desc: "【管理者専用】自分の最大ギガを10・現在ギガを10にし、山札から4枚ドローする！" },
+  { id: "admin_root_sentinel", pack: 0, isAdminOnly: true, name: "【ADMIN】ルート権限ガーディアン", type: "meme", era: "運営", rarity: "ADMIN", cost: 0, atk: 50, hp: 50, freshness: 99, icon: "🛡️", desc: "【管理者専用】コスト0・ATK50/HP50！召喚時：味方全体に無敵バリア＆攻撃力+20！" },
+  { id: "admin_firewall_trap", pack: 0, isAdminOnly: true, name: "【ADMIN】運営鉄壁ファイアウォール", type: "trap", era: "運営", rarity: "ADMIN", cost: 0, icon: "🧱", desc: "【管理者専用・伏せ】相手がミームを召喚した時に自動発動！そのミームを消滅させ自分は2枚ドロー！" },
+  { id: "admin_counter_ban_trap", pack: 0, isAdminOnly: true, name: "【ADMIN】不正アクセス即遮断（IP永久凍結）", type: "trap", era: "運営", rarity: "ADMIN", cost: 0, icon: "🚨", desc: "【管理者専用・伏せ】相手が直接攻撃してきた時に自動発動！攻撃無効化＋相手盤面全消滅＋相手本体に10ダメージ！" },
+  { id: "admin_sysop_dragon", pack: 0, isAdminOnly: true, name: "【ADMIN】システムオペレーター竜", type: "meme", era: "運営", rarity: "ADMIN", cost: 0, atk: 77, hp: 77, freshness: 99, icon: "🐉", desc: "【管理者専用】召喚時：相手本体に10ダメージ＆味方全体の攻撃力+30＆2枚ドロー！" },
+  { id: "admin_patch_buff", pack: 0, isAdminOnly: true, name: "【ADMIN】緊急上方修正パッチ（数値10倍）", type: "spell", era: "運営", rarity: "ADMIN", cost: 0, icon: "📈", desc: "【管理者専用】味方全体の攻撃力とHPを2倍（最低+30）にし、無敵バリアを付与！" },
+  { id: "admin_account_seize", pack: 0, isAdminOnly: true, name: "【ADMIN】アカウント権限奪取（乗っ取り）", type: "spell", era: "運営", rarity: "ADMIN", cost: 0, icon: "🔑", desc: "【管理者専用】相手の場のミームを全て自分の場へ奪い取り、即攻撃可能にする！" },
+  { id: "admin_maintenance_trend", pack: 0, isAdminOnly: true, name: "【ADMIN】緊急メンテナンス突入", type: "trend", era: "運営", rarity: "ADMIN", cost: 0, icon: "🚧", desc: "【管理者専用・トレンド】発動時：相手盤面を全消滅！場にある間、毎ターン開始時に自分のギガ10＆3枚ドロー！" },
+  { id: "admin_god_bot", pack: 0, isAdminOnly: true, name: "【ADMIN】巡回監視AIモデレーター零号機", type: "meme", era: "運営", rarity: "ADMIN", cost: 0, atk: 30, hp: 30, freshness: 99, icon: "🤖", desc: "【管理者専用】コスト0！召喚時：相手の手札を全て消滅させ、山札から2枚ドロー！" },
+
+  // ================= ショップ限定・伝説のカード（pack: 0 / 100万BP専売・パック排出なし） =================
+  { id: "god_genesis_meme", pack: 0, isShopLegend: true, shopPrice: 1000000, name: "【伝説】インターネットの創世神（アダム＆イヴ・オブ・ミーム）", type: "meme", era: "創世神", rarity: "GOD", cost: 8, atk: 10, hp: 10, freshness: 7, icon: "👑", desc: "【100万BP伝説神】無敵バリア貫通！召喚時：味方全体の攻撃力+5・HP+5＆無敵バリア付与＋山札から3枚ドロー＋相手場のミームを全て消滅＆相手本体に5ダメージ！" },
 
   // ================= 第1弾（pack: 1 / 全42種） =================
   { id: "god_internet", pack: 1, name: "インターネットの集合知", type: "meme", era: "2ch", rarity: "GOD", cost: 6, atk: 7, hp: 7, freshness: 5, icon: "🌌", desc: "【神降臨】召喚時：味方全員の攻撃力+2＆無敵バリア付与＆カードを2枚ドロー！" },
@@ -244,7 +258,7 @@ const ALL_CARDS = [
   { id: "trend_pickup_up", pack: 5, name: "【トレンド】ピックアップ確率UP祭", type: "trend", era: "ソシャゲ", rarity: "R", cost: 2, icon: "💎", desc: "【トレンド】場にある間、お互いの「ソシャゲ」ミームの攻撃力+2＆ターン開始時にメンタル1回復！" },
 
   // --- 伏せ構文（トラップ / type: "trap" / 5種） ---
-  { id: "trap_block_report", pack: 5, name: "【伏せ】ブロック＆通報", type: "trap", era: "ソシャゲ", rarity: "SR", cost: 2, icon: "🚫", desc: "【伏せ構文】相手ミームが直接攻撃してきた時に自動発動！攻撃を無効化し、そのミームを破壊する！" },
+  { id: "trap_block_report", pack: 5, name: "【伏せ】ブロック＆通報", type: "trap", era: "ソシャゲ", rarity: "SR", cost: 2, icon: "🚫", desc: "【伏せ構文】相手ミームが直接攻撃してきた時に自動発動！その直接攻撃を無効化し、攻撃ミームの攻撃力-2＆鮮度-1！" },
   { id: "trap_gyotaku", pack: 5, name: "【伏せ】魚拓（スクショ保存）", type: "trap", era: "ソシャゲ", rarity: "R", cost: 1, icon: "📸", desc: "【伏せ構文】相手が構文（スペル）を発動した時に自動発動！自分は山札から2枚ドローする！" },
   { id: "trap_airp_police", pack: 5, name: "【伏せ】エアプ警察の指摘", type: "trap", era: "ソシャゲ", rarity: "SR", cost: 2, icon: "🛡️", desc: "【伏せ構文】相手がコスト4以上のミームを召喚した時に自動発動！そのミームの攻撃力を0＆鮮度-1！" },
   { id: "trap_enjo_counter", pack: 5, name: "【伏せ】炎上カウンター", type: "trap", era: "ソシャゲ", rarity: "R", cost: 2, icon: "💣", desc: "【伏せ構文】相手ミームが自分のミームを攻撃した時に自動発動！相手本体に3ダメ＆攻撃したミームに2ダメ！" },
@@ -278,9 +292,157 @@ const ALL_CARDS = [
   { id: "n_friend_point", pack: 5, name: "フレンドポイント召喚の星1", type: "meme", era: "ソシャゲ", rarity: "N", cost: 0, atk: 1, hp: 1, freshness: 2, icon: "⭐", desc: "コスト0で出せる軽量ソシャゲユニット。" },
   { id: "n_wifi_lost", pack: 5, name: "通信エラー（リトライ連打）", type: "spell", era: "ソシャゲ", rarity: "N", cost: 1, icon: "📶", desc: "相手ミーム1体の攻撃力を-2し、相手本体に1ダメージ。" },
   { id: "n_login_bonus", pack: 5, name: "連続ログインボーナス", type: "spell", era: "ソシャゲ", rarity: "N", cost: 1, icon: "🎁", desc: "味方ミーム1体のHPを2回復し、鮮度を+1＆自分のメンタル1回復。" },
-  { id: "n_gacha_salt", pack: 5, name: "爆死スクショ供養勢", type: "meme", era: "ソシャゲ", rarity: "N", cost: 2, atk: 2, hp: 3, freshness: 3, icon: "🧂", desc: "召喚時：自分のメンタルを2回復する。" }
+  { id: "n_gacha_salt", pack: 5, name: "爆死スクショ供養勢", type: "meme", era: "ソシャゲ", rarity: "N", cost: 2, atk: 2, hp: 3, freshness: 3, icon: "🧂", desc: "召喚時：自分のメンタルを2回復する。" },
+
+  // ================= 第6弾：AI・テクノロジー＆未来インターネット編（pack: 6 / 全34種） =================
+  // --- GOD (2種) ---
+  { id: "god_singularity", pack: 6, name: "シンギュラリティ到達（自我を持ったAI）", type: "meme", era: "AI・テック", rarity: "GOD", cost: 8, atk: 8, hp: 8, freshness: 5, icon: "🧠", desc: "【神降臨】召喚時：味方全体の攻撃力+3・HP+3＆無敵バリア付与＋2枚ドロー＋相手本体に3ダメージ！" },
+  { id: "god_unplug_server", pack: 6, name: "サーバー物理破壊（コンセント引き抜き）", type: "spell", era: "AI・テック", rarity: "GOD", cost: 6, icon: "🔌", desc: "【神構文】発動中の【トレンド】・お互いの【伏せ構文】・場のミームを全て消滅させ、お互いのギガを3にする！" },
+
+  // --- トレンドカード（3種） ---
+  { id: "trend_ai_art_war", pack: 6, name: "【トレンド】AIイラスト絵柄論争", type: "trend", era: "AI・テック", rarity: "SR", cost: 2, icon: "🎨", desc: "【トレンド】場にある間、お互いのターン開始時にランダムな手札1枚を捨てて2枚ドローする！" },
+  { id: "trend_deepfake_chaos", pack: 6, name: "【トレンド】ディープフェイク氾濫期", type: "trend", era: "AI・テック", rarity: "SR", cost: 2, icon: "🎭", desc: "【トレンド】場にある間、お互いの「AI・テック」ミームの攻撃力+2＆無敵バリアを貫通して本体攻撃はできないがドロー+1！" },
+  { id: "trend_gpu_shortage", pack: 6, name: "【トレンド】GPU高騰・マイニング特需", type: "trend", era: "AI・テック", rarity: "R", cost: 2, icon: "🖥️", desc: "【トレンド】場にある間、お互いのコスト5以上のミームは召喚コスト+1（実質手札コスト増加）＆「AI・テック」HP+1！" },
+
+  // --- 伏せ構文（3種） ---
+  { id: "trap_captcha_robot", pack: 6, name: "【伏せ】私はロボットではありません", type: "trap", era: "AI・テック", rarity: "SR", cost: 2, icon: "🤖", desc: "【伏せ構文】相手が構文（スペル）を発動した時に自動発動！相手の残りギガを0にし、自分は1枚ドロー！" },
+  { id: "trap_prompt_injection", pack: 6, name: "【伏せ】プロンプトインジェクション", type: "trap", era: "AI・テック", rarity: "UR", cost: 2, icon: "💉", desc: "【伏せ構文】相手がミームを召喚した時に自動発動！そのミームの攻撃力を2奪い、自分の場のランダムな味方1体に+2付与！" },
+  { id: "trap_copyright_ai", pack: 6, name: "【伏せ】無断学習ブロッカー（ノイズ加工）", type: "trap", era: "AI・テック", rarity: "R", cost: 1, icon: "🛡️", desc: "【伏せ構文】相手ミームが直接攻撃してきた時に自動発動！受けるダメージを無効化し、自分のメンタルを2回復！" },
+
+  // --- UR (3種) ---
+  { id: "ur_deepfake_master", pack: 6, name: "ディープフェイク職人（本人より本人）", type: "meme", era: "AI・テック", rarity: "UR", cost: 4, atk: 3, hp: 4, freshness: 4, icon: "🎭", desc: "召喚時：相手ミーム1体を学習コピーし、そのミームの現在の攻撃力とHPをそのまま得る！" },
+  { id: "ur_god_prompt", pack: 6, name: "神プロンプト詠唱（呪文エンジニアリング）", type: "spell", era: "AI・テック", rarity: "UR", cost: 3, icon: "📜", desc: "味方ミーム1体の攻撃力+2＆無敵バリア＋1ドロー（場に「AI・テック」がいれば攻撃+4＆2ドロー）！" },
+  { id: "ur_agi_prototype", pack: 6, name: "汎用人工知能プロトタイプ（AGI-0）", type: "meme", era: "AI・テック", rarity: "UR", cost: 5, atk: 5, hp: 6, freshness: 4, icon: "⚛️", desc: "召喚時：自分の手札枚数ぶん味方全体の攻撃力を強化（手札3枚以上なら全員攻撃力+2＆1ドロー）！" },
+
+  // --- SR (5種) ---
+  { id: "sr_hallucination", pack: 6, name: "ハルシネーション（自信満々の大嘘）", type: "spell", era: "AI・テック", rarity: "SR", cost: 2, icon: "🌀", desc: "相手ミーム1体に4ダメージを与える（50%の確率で自分のメンタルにも2ダメージ）！" },
+  { id: "sr_spam_bot_factory", pack: 6, name: "自動生成スパムボット量産機", type: "meme", era: "AI・テック", rarity: "SR", cost: 3, atk: 2, hp: 3, freshness: 3, icon: "🏭", desc: "召喚時：自分の場に空きがあれば「コピーボット（ATK2/HP1/鮮度2）」を最大2体まで展開！" },
+  { id: "sr_ai_voice_cover", pack: 6, name: "AI音声カバー職人（故人・キャラ再現）", type: "meme", era: "AI・テック", rarity: "SR", cost: 3, atk: 3, hp: 3, freshness: 4, icon: "🎙️", desc: "召喚時：山札からスペルカードを1枚手札に加え、自分のギガを1回復する！" },
+  { id: "sr_blockchain_nft", pack: 6, name: "高額NFTサル画像（右クリック保存不可）", type: "meme", era: "AI・テック", rarity: "SR", cost: 4, atk: 4, hp: 4, freshness: 3, icon: "🐵", desc: "召喚時：自身に無敵バリアを付与し、相手の手札が4枚以上なら1枚ランダムに破棄させる！" },
+  { id: "sr_algorithm_ban", pack: 6, name: "AI自動モデレーション誤BAN", type: "spell", era: "AI・テック", rarity: "SR", cost: 2, icon: "⚖️", desc: "相手ミーム1体の無敵バリアを解除し、コスト3以下ならそのまま消滅させる！" },
+
+  // --- R (9種) ---
+  { id: "r_dolphin_assistant", pack: 6, name: "お前を消す方法（イルカの助手）", type: "spell", era: "AI・テック", rarity: "R", cost: 2, icon: "🐬", desc: "相手ミーム1体の鮮度を-2し、自分は山札から1枚ドローする！" },
+  { id: "r_vrchat_mute", pack: 6, name: "VRChatの無言勢（美少女アバター）", type: "meme", era: "AI・テック", rarity: "R", cost: 2, atk: 1, hp: 5, freshness: 4, icon: "🥽", desc: "召喚時：味方ミーム1体に無敵バリアを付与する高耐久サポーター。" },
+  { id: "r_crypto_crash", pack: 6, name: "仮想通貨の暴落（全財産溶けた男）", type: "spell", era: "AI・テック", rarity: "R", cost: 1, icon: "📉", desc: "自分の残りギガを全て消費し、消費したギガ×2のダメージを相手ミーム1体に与える（最低2ダメ）！" },
+  { id: "r_lora_finetune", pack: 6, name: "追加学習LoRAモデル適用", type: "spell", era: "AI・テック", rarity: "R", cost: 2, icon: "🧬", desc: "味方ミーム1体の攻撃力+2＆HP+2＆鮮度+1！" },
+  { id: "r_ai_vtuber", pack: 6, name: "24時間稼働AIライバー", type: "meme", era: "AI・テック", rarity: "R", cost: 2, atk: 2, hp: 3, freshness: 5, icon: "📡", desc: "鮮度5の永久機関。召喚時：自分のメンタルを2回復する。" },
+  { id: "r_copilot_coding", pack: 6, name: "AIコード補完（Tabキー連打エンジニア）", type: "spell", era: "AI・テック", rarity: "R", cost: 2, icon: "⌨️", desc: "山札から2枚ドローし、手札の「AI・テック」カードのコストを全て-1する！" },
+  { id: "r_robot_arm_fail", pack: 6, name: "ポンコツ二足歩行ロボット転倒", type: "meme", era: "AI・テック", rarity: "R", cost: 1, atk: 3, hp: 1, freshness: 2, icon: "🦾", desc: "コスト1で攻撃力3の特攻枠。召喚時：相手本体に1ダメージ！" },
+  { id: "r_metaverse_land", pack: 6, name: "過疎メタバースの高級土地", type: "spell", era: "AI・テック", rarity: "R", cost: 2, icon: "🌐", desc: "自分の最大ギガを+1し、味方全体のHPを2回復する！" },
+  { id: "r_deep_learning_loop", pack: 6, name: "過学習オーバーフィッティング", type: "spell", era: "AI・テック", rarity: "R", cost: 2, icon: "🔁", desc: "相手ミーム1体の攻撃力を半分（切り捨て）にし、鮮度を-1する！" },
+
+  // --- N (9種) ---
+  { id: "n_captcha_traffic", pack: 6, name: "信号機をすべて選択してください", type: "spell", era: "AI・テック", rarity: "N", cost: 1, icon: "🚦", desc: "相手ミーム1体の攻撃力を0にし、鮮度を-1する。" },
+  { id: "n_local_llm", pack: 6, name: "ローカルLLM構築勢（グラボ爆音）", type: "meme", era: "AI・テック", rarity: "N", cost: 1, atk: 2, hp: 2, freshness: 3, icon: "💻", desc: "コスパ優秀なAI・テックの基本ユニット。" },
+  { id: "n_ai_hands_6fingers", pack: 6, name: "指が6本あるAI生成イラスト", type: "meme", era: "AI・テック", rarity: "N", cost: 1, atk: 2, hp: 1, freshness: 2, icon: "🖐️", desc: "召喚時：相手ミーム1体に1ダメージを与える。" },
+  { id: "n_chatgpt_sorry", pack: 6, name: "「申し訳ありません、AI言語モデルとして…」", type: "spell", era: "AI・テック", rarity: "N", cost: 1, icon: "🙇‍♂️", desc: "相手ミーム1体の攻撃力を-2し、自分のメンタルを2回復する。" },
+  { id: "n_smart_speaker", pack: 6, name: "深夜に突然喋り出すスマートスピーカー", type: "meme", era: "AI・テック", rarity: "N", cost: 2, atk: 2, hp: 3, freshness: 3, icon: "🔊", desc: "召喚時：相手本体に1ダメージ＆1枚ドロー。" },
+  { id: "n_token_limit", pack: 6, name: "トークン上限到達（会話がリセット）", type: "spell", era: "AI・テック", rarity: "N", cost: 1, icon: "🧱", desc: "相手ミーム1体に2ダメージを与える。" },
+  { id: "n_copy_bot_token", pack: 6, name: "自動生成コピーボット", type: "meme", era: "AI・テック", rarity: "N", cost: 0, atk: 1, hp: 1, freshness: 2, icon: "🤖", desc: "コスト0で展開できる軽量AIボット。" },
+  { id: "n_gpu_fan_max", pack: 6, name: "冷却ファン全開（部屋がサウナ状態）", type: "spell", era: "AI・テック", rarity: "N", cost: 1, icon: "🌀", desc: "味方ミーム1体の攻撃力+2＆鮮度-1。" },
+  { id: "n_prompt_typo", pack: 6, name: "プロンプトの誤字で謎生物爆誕", type: "spell", era: "AI・テック", rarity: "N", cost: 1, icon: "🎲", desc: "味方ミーム1体のHP+3＆攻撃力+1。" },
+
+  // ================= 第7弾：都市伝説・SCP・ネット怪談＆アナログホラー編（pack: 7 / 全34種） =================
+  // --- GOD (2種) ---
+  { id: "god_redacted_entity", pack: 7, name: "ネットの深淵・データ削除済み（[REDACTED]）", type: "meme", era: "都市伝説", rarity: "GOD", cost: 8, atk: 9, hp: 9, freshness: 5, icon: "👁️‍🗨️", desc: "【神降臨】召喚時：相手の手札2枚と場のミーム最大2体を次元消滅（破壊時効果無効）させ、自身に無敵バリア付与！" },
+  { id: "god_kisaragi_station", pack: 7, name: "きさらぎ駅終着点（異界行き最終電車）", type: "spell", era: "都市伝説", rarity: "GOD", cost: 6, icon: "🚉", desc: "【神構文】お互いの手札を全て山札に戻してシャッフルし、相手盤面を全消滅＋自分は3枚ドロー＋相手本体に4ダメージ！" },
+
+  // --- トレンドカード（3種） ---
+  { id: "trend_midnight_stream", pack: 7, name: "【トレンド】深夜2時の心霊生配信", type: "trend", era: "都市伝説", rarity: "SR", cost: 2, icon: "🕯️", desc: "【トレンド】場にある間、お互いのターン開始時に場のランダムなミーム1体の鮮度を-1し、自分の「都市伝説」ミームの攻撃力+2！" },
+  { id: "trend_liminal_space", pack: 7, name: "【トレンド】リミナルスペース（既視感の迷宮）", type: "trend", era: "都市伝説", rarity: "SR", cost: 2, icon: "🚪", desc: "【トレンド】場にある間、お互いのミームは召喚したターンに攻撃できず、毎ターン終了時に自分のメンタルを1回復！" },
+  { id: "trend_chain_mail", pack: 7, name: "【トレンド】不幸の手紙拡散チェーン", type: "trend", era: "都市伝説", rarity: "R", cost: 2, icon: "✉️", desc: "【トレンド】場にある間、お互いのターン開始時に手札が3枚以上あるプレイヤーはメンタルに1ダメージを受ける！" },
+
+  // --- 伏せ構文（3種） ---
+  { id: "trap_cursed_url", pack: 7, name: "【伏せ】見てはいけないURL（ブラクラ踏んだ）", type: "trap", era: "都市伝説", rarity: "UR", cost: 2, icon: "🔗", desc: "【伏せ構文】相手が構文（スペル）を発動した時に自動発動！その効果を無効化し、相手の手札を1枚ランダムに消滅させる！" },
+  { id: "trap_mary_phone", pack: 7, name: "【伏せ】メリーさんの電話（今あなたの後ろにいるの）", type: "trap", era: "都市伝説", rarity: "SR", cost: 2, icon: "📞", desc: "【伏せ構文】相手ミームが直接攻撃してきた時に自動発動！攻撃を無効化し、その攻撃ミームを消滅させ相手本体に2ダメージ！" },
+  { id: "trap_cognitohazard", pack: 7, name: "【伏せ】認識災害ミーム（記憶処理クラスA）", type: "trap", era: "都市伝説", rarity: "R", cost: 1, icon: "🌀", desc: "【伏せ構文】相手がミームを召喚した時に自動発動！そのミームの鮮度を1にし、攻撃力を-2する！" },
+
+  // --- UR (3種) ---
+  { id: "ur_scp_173_statue", pack: 7, name: "瞬き厳禁の彫刻（絶対に目を離すな）", type: "meme", era: "都市伝説", rarity: "UR", cost: 4, atk: 5, hp: 4, freshness: 4, icon: "🗿", desc: "召喚時：相手の場のミーム1体を行動不能（次ターン攻撃不可）にし、自身に無敵バリアを付与！" },
+  { id: "ur_backrooms_noclip", pack: 7, name: "裏部屋への壁抜け（Backrooms Level 0）", type: "spell", era: "都市伝説", rarity: "UR", cost: 3, icon: "🟨", desc: "相手ミーム1体を異次元へ追放消滅させ、自分の山札から「都市伝説」カードを1枚手札に加える！" },
+  { id: "ur_analog_horror_tape", pack: 7, name: "呪いのVHSテープ（視聴後7日で…）", type: "meme", era: "都市伝説", rarity: "UR", cost: 5, atk: 4, hp: 6, freshness: 5, icon: "📼", desc: "召喚時：相手場の全ミームの鮮度を-2し、鮮度0以下で消滅した数×2ダメージを相手本体に与える！" },
+
+  // --- SR (5種) ---
+  { id: "sr_eight_feet_tall", pack: 7, name: "八尺様（ぽぽぽ…の怪異）", type: "meme", era: "都市伝説", rarity: "SR", cost: 4, atk: 4, hp: 5, freshness: 4, icon: "👒", desc: "召喚時：コスト3以下の相手ミーム1体を連れ去り消滅させ、自分のメンタルを2回復する！" },
+  { id: "sr_kuchisake_onna", pack: 7, name: "口裂け女（ワタシ、キレイ？）", type: "meme", era: "都市伝説", rarity: "SR", cost: 3, atk: 4, hp: 3, freshness: 3, icon: "😷", desc: "召喚時：相手ミーム1体の攻撃力を半分にするか、相手本体に2ダメージを与える（相手場のミーム優先）！" },
+  { id: "sr_scp_096_shyguy", pack: 7, name: "顔を見てはいけない男（絶叫追跡者）", type: "meme", era: "都市伝説", rarity: "SR", cost: 4, atk: 6, hp: 3, freshness: 3, icon: "😱", desc: "召喚時：相手ミーム1体に3ダメージを与え、そのミームを倒したら自分の攻撃力+2＆1枚ドロー！" },
+  { id: "sr_amnesia_agent", pack: 7, name: "財団の記憶処理エージェント", type: "spell", era: "都市伝説", rarity: "SR", cost: 2, icon: "🕶️", desc: "相手ミーム1体のバフ・無敵バリアを全て消去して初期値（ATK2/HP2）に戻し、自分は1枚ドロー！" },
+  { id: "sr_kunekune", pack: 7, name: "田んぼのくねくね（正体を見たら狂気）", type: "spell", era: "都市伝説", rarity: "SR", cost: 2, icon: "〰️", desc: "相手の手札を1枚ランダムに破棄し、相手ミーム1体の攻撃力-2＆鮮度-1！" },
+
+  // --- R (9種) ---
+  { id: "r_kokkuri_san", pack: 7, name: "こっくりさん（10円玉が勝手に動く）", type: "spell", era: "都市伝説", rarity: "R", cost: 2, icon: "🪙", desc: "山札の上から2枚ドローし、自分のメンタルに1ダメージ受ける（禁断の予言）。" },
+  { id: "r_doppelganger", pack: 7, name: "ドッペルゲンガー（もう一人の自分）", type: "meme", era: "都市伝説", rarity: "R", cost: 3, atk: 2, hp: 3, freshness: 3, icon: "👥", desc: "召喚時：自分の場の他の味方ミーム1体と同じ攻撃力・HPに変化する！" },
+  { id: "r_red_room_popup", pack: 7, name: "赤い部屋のポップアップ（あなたは好きですか？）", type: "spell", era: "都市伝説", rarity: "R", cost: 2, icon: "🟥", desc: "相手ミーム1体に3ダメージを与え、相手の手札が4枚以上なら相手本体にも2ダメージ！" },
+  { id: "r_jinmenken", pack: 7, name: "高速道路の人面犬（ほっといてくれ）", type: "meme", era: "都市伝説", rarity: "R", cost: 2, atk: 3, hp: 2, freshness: 4, icon: "🐕", desc: "コスト2・攻撃力3の高速アタッカー。召喚時：山札から1枚ドローする。" },
+  { id: "r_tinfoil_hat", pack: 7, name: "アルミホイル帽子の陰謀論者", type: "meme", era: "都市伝説", rarity: "R", cost: 2, atk: 1, hp: 5, freshness: 4, icon: "🛸", desc: "召喚時：自身に無敵バリアを付与し、相手の伏せ構文を1枚ランダムに破壊する！" },
+  { id: "r_cursed_doll", pack: 7, name: "髪が伸びる日本人形（捨てても戻る）", type: "meme", era: "都市伝説", rarity: "R", cost: 2, atk: 2, hp: 3, freshness: 5, icon: "🎎", desc: "鮮度5の執念ユニット。召喚時：相手ミーム1体の鮮度を-1し自分のメンタル1回復。" },
+  { id: "r_404_ghost_page", pack: 7, name: "存在しないはずの404アーカイブ", type: "spell", era: "都市伝説", rarity: "R", cost: 1, icon: "🕸️", desc: "自分のギガを+1回復し、山札から1枚ドローする。" },
+  { id: "r_sleep_paralysis", pack: 7, name: "金縛りの黒い影（ベッドの足元）", type: "spell", era: "都市伝説", rarity: "R", cost: 2, icon: "👤", desc: "相手ミーム1体を行動不能にし、攻撃力を-2する！" },
+  { id: "r_ufo_abduction", pack: 7, name: "キャトルミューティレーション（UFO誘拐）", type: "spell", era: "都市伝説", rarity: "R", cost: 2, icon: "🛸", desc: "相手ミーム1体のHPを1にし、自分の「都市伝説」ミーム全体の攻撃力+1！" },
+
+  // --- N (9種) ---
+  { id: "n_hanako_san", pack: 7, name: "トイレの花子さん（3番目の個室）", type: "meme", era: "都市伝説", rarity: "N", cost: 1, atk: 2, hp: 2, freshness: 3, icon: "🚪", desc: "召喚時：相手本体に1ダメージを与える基本怪異ユニット。" },
+  { id: "n_teke_teke", pack: 7, name: "テケテケ（猛スピード追跡）", type: "meme", era: "都市伝説", rarity: "N", cost: 1, atk: 3, hp: 1, freshness: 2, icon: "💨", desc: "コスト1で攻撃力3の速攻怪談ミーム。" },
+  { id: "n_two_am_knock", pack: 7, name: "深夜のドアノック音（誰もいない）", type: "spell", era: "都市伝説", rarity: "N", cost: 1, icon: "✊", desc: "相手ミーム1体の攻撃力を-2し、鮮度を-1する。" },
+  { id: "n_cursed_chain", pack: 7, name: "「この投稿を回さないと…」コピペ", type: "spell", era: "都市伝説", rarity: "N", cost: 1, icon: "📲", desc: "相手本体に2ダメージを与え、自分のメンタル1回復。" },
+  { id: "n_mirror_444", pack: 7, name: "午前4時44分の合わせ鏡", type: "spell", era: "都市伝説", rarity: "N", cost: 1, icon: "🪞", desc: "味方ミーム1体の攻撃力+2＆鮮度-1。" },
+  { id: "n_shadow_person", pack: 7, name: "視界の端に映る黒い人影", type: "meme", era: "都市伝説", rarity: "N", cost: 1, atk: 1, hp: 3, freshness: 3, icon: "🖤", desc: "召喚時：自分のメンタルを2回復する。" },
+  { id: "n_static_tv", pack: 7, name: "砂嵐の深夜テレビ画面", type: "meme", era: "都市伝説", rarity: "N", cost: 2, atk: 2, hp: 3, freshness: 3, icon: "📺", desc: "召喚時：1枚ドローする安定の怪談ユニット。" },
+  { id: "n_red_mantle", pack: 7, name: "赤マント青マントの選択", type: "spell", era: "都市伝説", rarity: "N", cost: 1, icon: "🧣", desc: "相手ミーム1体に2ダメージを与える。" },
+  { id: "n_ghost_photo", pack: 7, name: "心霊写真の白い手（肩に誰かいる）", type: "spell", era: "都市伝説", rarity: "N", cost: 1, icon: "📷", desc: "味方ミーム1体のHP+3＆攻撃力+1。" },
+
+  // ================= 100連勝サバイバル限定報酬カード（pack: 0 / 非売品・10連勝ごと獲得） =================
+  { id: "streak_10_scout", pack: 0, isStreakReward: true, streakReq: 10, name: "【連勝10】深夜のネット巡回警備員", type: "meme", era: "現代SNS", rarity: "R", cost: 2, atk: 3, hp: 3, freshness: 4, icon: "🔦", desc: "【10連勝限定】召喚時：山札から1枚ドローし、自分のメンタルを2回復する。" },
+  { id: "streak_20_firewall", pack: 0, isStreakReward: true, streakReq: 20, name: "【連勝20】鉄壁のメンタルシールド", type: "spell", era: "現代SNS", rarity: "R", cost: 1, icon: "🛡️", desc: "【20連勝限定】味方ミーム1体に無敵バリアを付与し、自分のメンタルを3回復＆1枚ドロー！" },
+  { id: "streak_30_debater", pack: 0, isStreakReward: true, streakReq: 30, name: "【連勝30】無敗のレスバ百戦錬磨", type: "meme", era: "現代SNS", rarity: "SR", cost: 3, atk: 4, hp: 4, freshness: 4, icon: "🗣️", desc: "【30連勝限定】召喚時：相手ミーム1体の攻撃力を0にし、自分のギガを+1回復する！" },
+  { id: "streak_40_reload", pack: 0, isStreakReward: true, streakReq: 40, name: "【連勝40】神速F5リロード戦術", type: "spell", era: "現代SNS", rarity: "SR", cost: 2, icon: "🔄", desc: "【40連勝限定】自分の手札を全て山札に戻してシャッフルし、4枚ドロー＋メンタル2回復！" },
+  { id: "streak_50_gatekeeper", pack: 0, isStreakReward: true, streakReq: 50, name: "【連勝50】50連勝の深淵ゲートキーパー", type: "meme", era: "カオス", rarity: "UR", cost: 5, atk: 6, hp: 6, freshness: 5, icon: "⛩️", desc: "【50連勝限定】召喚時：相手場のミーム1体を消滅させ、味方全体の攻撃力+2＆メンタル3回復！" },
+  { id: "streak_60_counter", pack: 0, isStreakReward: true, streakReq: 60, name: "【連勝60】完全論破カウンター構文", type: "trap", era: "現代SNS", rarity: "UR", cost: 2, icon: "⚡", desc: "【60連勝限定・伏せ構文】相手がミームを召喚した時に自動発動！そのミームを消滅させ相手本体に3ダメージ！" },
+  { id: "streak_70_miracle", pack: 0, isStreakReward: true, streakReq: 70, name: "【連勝70】起死回生の逆転バズ砲", type: "spell", era: "現代SNS", rarity: "UR", cost: 4, icon: "☄️", desc: "【70連勝限定】相手場の全ミームに4ダメージを与え、自分のメンタルを5回復＆2枚ドロー！" },
+  { id: "streak_80_emperor", pack: 0, isStreakReward: true, streakReq: 80, name: "【連勝80】電脳帝国の覇王・オーバーロード", type: "meme", era: "AI・テック", rarity: "GOD", cost: 7, atk: 8, hp: 8, freshness: 5, icon: "👑", desc: "【80連勝限定・神降臨】召喚時：相手場の全ミームの無敵バリアを剥がして5ダメージ＋自身に無敵バリア＆即攻撃！" },
+  { id: "streak_90_chronos", pack: 0, isStreakReward: true, streakReq: 90, name: "【連勝90】時空歪曲のネットクロノス", type: "spell", era: "カオス", rarity: "GOD", cost: 6, icon: "⏳", desc: "【90連勝限定・神構文】相手の手札を2枚消滅＋相手場のミーム2体を消滅＋自分のメンタルを6回復＆ギガ全回復！" },
+  { id: "streak_100_absolute", pack: 0, isStreakReward: true, streakReq: 100, name: "【100連勝制覇】インターネットの絶対神", type: "meme", era: "運営", rarity: "GOD", cost: 8, atk: 12, hp: 12, freshness: 9, icon: "🌌", desc: "【100連勝完全制覇の証・神降臨】召喚時：相手盤面＆伏せ構文を全消滅＋相手本体に5ダメージ＋自身に無敵バリア＆即攻撃！" }
 
 ];
+
+// 全カード共通：オリジナルのネットミーム風カードアートを生成
+// 外部画像に依存しないSVGなので、GitHub Pages・スマホ・オフライン環境でも表示できます。
+window.getCardMemeArt = function(card) {
+  if (!card) return "";
+  var name = String(card.name || "UNKNOWN");
+  var icon = String(card.icon || "🌐");
+  var era = String(card.era || "INTERNET");
+  var rarity = String(card.rarity || "N");
+  function esc(value) {
+    return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/\"/g, "&quot;").replace(/'/g, "&apos;");
+  }
+  var palette = ["#ff4d6d", "#7b61ff", "#00b8d9", "#ff9f1c", "#00a878", "#d946ef"];
+  var hash = 0;
+  for (var i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
+  var c1 = palette[hash % palette.length];
+  var c2 = palette[(hash + 3) % palette.length];
+  var labelSize = name.length > 18 ? 29 : (name.length > 11 ? 36 : 44);
+  var rarityText = rarity === "GOD" ? "LEGENDARY MEME" : (rarity === "UR" ? "ULTRA VIRAL" : "INTERNET MOMENT");
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">' +
+    '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/></linearGradient>' +
+    '<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.5" fill="#fff" opacity=".28"/></pattern>' +
+    '<filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter></defs>' +
+    '<rect width="640" height="420" rx="24" fill="#111322"/><rect x="10" y="10" width="620" height="400" rx="20" fill="url(#bg)"/>' +
+    '<rect x="10" y="10" width="620" height="400" rx="20" fill="url(#dots)"/>' +
+    '<path d="M-30 330 L220 80 L300 80 L50 410Z" fill="#fff" opacity=".10"/><path d="M430 10 L650 230 L650 300 L360 10Z" fill="#fff" opacity=".10"/>' +
+    '<rect x="30" y="28" width="580" height="48" rx="12" fill="#10101b" opacity=".84"/>' +
+    '<text x="50" y="60" fill="#fff" font-size="23" font-weight="900" font-family="sans-serif" letter-spacing="3">' + esc(era.toUpperCase().slice(0, 22)) + '</text>' +
+    '<text x="590" y="60" text-anchor="end" fill="#ffe66d" font-size="19" font-weight="900" font-family="sans-serif">' + esc(rarityText) + '</text>' +
+    '<ellipse cx="320" cy="238" rx="142" ry="116" fill="#000" opacity=".32" filter="url(#shadow)"/>' +
+    '<path d="M185 205 L235 112 L320 142 L405 112 L455 205 L420 320 L320 350 L220 320Z" fill="#fff" opacity=".92" stroke="#171725" stroke-width="10" stroke-linejoin="round"/>' +
+    '<text x="320" y="284" text-anchor="middle" font-size="142" font-family="sans-serif">' + esc(icon) + '</text>' +
+    '<g transform="rotate(-7 320 365)"><rect x="58" y="335" width="524" height="66" rx="13" fill="#fff" stroke="#151521" stroke-width="8"/><text x="320" y="379" text-anchor="middle" fill="#151521" font-size="' + labelSize + '" font-weight="1000" font-family="sans-serif">' + esc(name.slice(0, 27)) + '</text></g>' +
+    '<path d="M535 92 L550 112 L574 108 L562 130 L573 151 L548 145 L531 163 L530 138 L508 126 L532 119Z" fill="#ffe66d" stroke="#151521" stroke-width="5"/>' +
+    '</svg>';
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+};
 
 const RENTAL_DECKS = {
   rental_2ch: {
@@ -305,6 +467,53 @@ const RENTAL_DECKS = {
       "trap_block_report","trap_block_report","trap_gyotaku","trap_gyotaku","trap_airp_police","trap_enjo_counter",
       "trap_surinuke","sr_apology_gems","sr_apology_gems","sr_login_only","sr_login_only","sr_surinuke_bakushi",
       "ur_single_pull_god","ur_stamina_stone","ur_whale_emperor","god_jinken_chara"
+    ]
+  }
+,
+  rental_ai_tech: {
+    label: "レンタル：第6弾AI・シンギュラリティ学習デッキ（40枚）",
+    ids: [
+      "n_local_llm","n_local_llm","n_ai_hands_6fingers","n_ai_hands_6fingers","n_captcha_traffic","n_captcha_traffic",
+      "n_chatgpt_sorry","n_chatgpt_sorry","n_smart_speaker","n_smart_speaker","n_token_limit","n_token_limit",
+      "n_copy_bot_token","n_copy_bot_token","n_prompt_typo","n_prompt_typo",
+      "r_dolphin_assistant","r_dolphin_assistant","r_vrchat_mute","r_vrchat_mute","r_lora_finetune","r_lora_finetune",
+      "r_ai_vtuber","r_ai_vtuber","r_copilot_coding","r_copilot_coding","r_robot_arm_fail","r_robot_arm_fail",
+      "trend_ai_art_war","trend_gpu_shortage","trap_captcha_robot","trap_prompt_injection","trap_copyright_ai",
+      "sr_hallucination","sr_spam_bot_factory","sr_ai_voice_cover","sr_blockchain_nft",
+      "ur_deepfake_master","ur_god_prompt","god_singularity"
+    ]
+  },
+  rental_urban_legend: {
+    label: "レンタル：第7弾・都市伝説＆SCP怪異デッキ（40枚）",
+    ids: [
+      "n_hanako_san","n_hanako_san","n_teke_teke","n_teke_teke","n_two_am_knock","n_two_am_knock",
+      "n_cursed_chain","n_cursed_chain","n_shadow_person","n_shadow_person","n_static_tv","n_static_tv",
+      "n_red_mantle","n_red_mantle","n_ghost_photo","n_ghost_photo",
+      "r_kokkuri_san","r_kokkuri_san","r_doppelganger","r_doppelganger","r_red_room_popup","r_red_room_popup",
+      "r_jinmenken","r_jinmenken","r_tinfoil_hat","r_tinfoil_hat","r_cursed_doll","r_cursed_doll",
+      "trend_midnight_stream","trend_liminal_space","trap_cursed_url","trap_mary_phone","trap_cognitohazard",
+      "sr_eight_feet_tall","sr_kuchisake_onna","sr_scp_096_shyguy","sr_amnesia_agent",
+      "ur_scp_173_statue","ur_analog_horror_tape","god_redacted_entity"
+    ]
+  },
+  rental_admin: {
+    label: "🔰 【ADMIN】全カード運営専用デバッグデッキ（40枚）",
+    isAdminSecret: true,
+    ids: [
+      "admin_ban_hammer","admin_ban_hammer","admin_ban_hammer",
+      "admin_god_dev","admin_god_dev","admin_god_dev",
+      "admin_debug_mode","admin_debug_mode","admin_debug_mode",
+      "admin_one_shot_kill","admin_one_shot_kill","admin_one_shot_kill",
+      "admin_rollback","admin_rollback","admin_rollback",
+      "admin_infinite_giga","admin_infinite_giga","admin_infinite_giga",
+      "admin_root_sentinel","admin_root_sentinel","admin_root_sentinel",
+      "admin_sysop_dragon","admin_sysop_dragon","admin_sysop_dragon",
+      "admin_patch_buff","admin_patch_buff","admin_patch_buff",
+      "admin_account_seize","admin_account_seize","admin_account_seize",
+      "admin_god_bot","admin_god_bot","admin_god_bot",
+      "admin_firewall_trap","admin_firewall_trap","admin_firewall_trap",
+      "admin_counter_ban_trap","admin_counter_ban_trap",
+      "admin_maintenance_trend","admin_maintenance_trend"
     ]
   }
 };
@@ -475,6 +684,71 @@ const CPU_BOSSES = {
       "god_jinken_chara","god_jinken_chara","god_sashu_notice"
     ]
   },
+  omega_ai: {
+    id: "omega_ai",
+    name: "超知能AI・オメガ（完全学習シンギュラリティ）",
+    difficulty: "★★★ 上級",
+    reward: 900,
+    startHp: 30,
+    introQuote: "「全人類のネットミームを学習完了。君の戦術は0.003秒で解析済みだ。」",
+    winQuote: "「予測不能な人間のカオス…これが『バズ』の正体か…システムシャットダウン…」",
+    passiveDesc: "【ボス特性】ディープラーニング：ターン開始時、味方AI・テック1体の攻撃力をプレイヤー場の最大攻撃力と同じにする",
+    deckLabel: "第6弾・超知能AI＆プロンプト罠デッキ",
+    ids: [
+      "n_local_llm","n_local_llm","n_ai_hands_6fingers","n_ai_hands_6fingers","n_captcha_traffic","n_captcha_traffic",
+      "n_chatgpt_sorry","n_chatgpt_sorry","n_smart_speaker","n_smart_speaker","n_token_limit","n_token_limit",
+      "r_dolphin_assistant","r_dolphin_assistant","r_vrchat_mute","r_vrchat_mute","r_lora_finetune","r_lora_finetune",
+      "r_ai_vtuber","r_ai_vtuber","r_copilot_coding","r_copilot_coding","r_robot_arm_fail","r_robot_arm_fail",
+      "trend_ai_art_war","trend_deepfake_chaos","trap_captcha_robot","trap_prompt_injection","trap_copyright_ai",
+      "sr_hallucination","sr_spam_bot_factory","sr_ai_voice_cover","sr_blockchain_nft","sr_algorithm_ban",
+      "ur_deepfake_master","ur_god_prompt","ur_agi_prototype",
+      "god_singularity","god_singularity","god_unplug_server"
+    ]
+  },
+  scp_director: {
+    id: "scp_director",
+    name: "O5評議会・機密管理官（[REDACTED]収容違反）",
+    difficulty: "★★★ 上級",
+    reward: 950,
+    startHp: 30,
+    introQuote: "「警告：収容レベルKeterのネット怪談が脱走した。記憶処理の準備を。」",
+    winQuote: "「データ削除済み……この対戦記録は財団データベースから抹消された……」",
+    passiveDesc: "【ボス特性】認識災害フィールド：ターン開始時、プレイヤーのミーム1体の鮮度-1＆味方都市伝説1体の攻撃+1",
+    deckLabel: "第7弾・都市伝説＆SCP収容違反デッキ",
+    ids: [
+      "n_hanako_san","n_hanako_san","n_teke_teke","n_teke_teke","n_two_am_knock","n_two_am_knock",
+      "n_cursed_chain","n_cursed_chain","n_shadow_person","n_shadow_person","n_static_tv","n_static_tv",
+      "r_kokkuri_san","r_kokkuri_san","r_doppelganger","r_doppelganger","r_red_room_popup","r_red_room_popup",
+      "r_jinmenken","r_jinmenken","r_tinfoil_hat","r_tinfoil_hat","r_cursed_doll","r_cursed_doll",
+      "trend_midnight_stream","trend_liminal_space","trap_cursed_url","trap_mary_phone","trap_cognitohazard",
+      "sr_eight_feet_tall","sr_kuchisake_onna","sr_scp_096_shyguy","sr_amnesia_agent","sr_kunekune",
+      "ur_scp_173_statue","ur_backrooms_noclip","ur_analog_horror_tape",
+      "god_redacted_entity","god_redacted_entity","god_kisaragi_station"
+    ]
+  },
+  streak_overlord: {
+    id: "streak_overlord",
+    isStreakOnly: true,
+    name: "【100戦目・最終試練】インターネットの絶対支配者",
+    difficulty: "★★★★★ 極限",
+    reward: 3000,
+    startHp: 35,
+    introQuote: "「99連勝を突破したか…だがここが終着点だ。全ネットの総力を以て貴様を消去する！」",
+    winQuote: "「バカな…100連勝を達成するとは…お前こそが真のインターネットの絶対神だ…！」",
+    passiveDesc: "【最終試練】絶対領域：ターン開始時、自分のメンタル+1回復＆味方1体の攻撃力+2",
+    deckLabel: "100戦目専用・神話＆連勝限定オールスターデッキ",
+    ids: [
+      "streak_10_scout","streak_10_scout","streak_20_firewall","streak_20_firewall",
+      "streak_30_debater","streak_30_debater","streak_40_reload","streak_40_reload",
+      "streak_50_gatekeeper","streak_60_counter","streak_60_counter","streak_70_miracle",
+      "streak_80_emperor","streak_90_chronos","streak_100_absolute",
+      "god_redacted_entity","god_singularity","god_rta_runner","god_yaju_beast","god_saba_ochi",
+      "ur_scp_173_statue","ur_deepfake_master","ur_pro_gamer","ur_gacha_tenjo","ur_mukatsuku_cat",
+      "sr_eight_feet_tall","sr_hallucination","sr_ronpa_king","sr_hikakin_mania","sr_cancel_culture",
+      "r_kokkuri_san","r_jinmenken","r_ai_vtuber","r_dolphin_assistant","r_saba_kyouka",
+      "trap_cursed_url","trap_mary_phone","trend_midnight_stream","n_hanako_san","n_teke_teke"
+    ]
+  },
   god_admin: {
     id: "god_admin",
     name: "【裏ボス】インターネット運営・神（GOD3種降臨）",
@@ -498,6 +772,74 @@ const CPU_BOSSES = {
 
 
 const FUSION_RECIPES = [
+  {
+    id: "fusion_keter_containment_breach",
+    materials: ["ur_scp_173_statue", "sr_scp_096_shyguy"],
+    result: {
+      id: "fused_keter_anomaly",
+      name: "【合体】Keterクラス複合収容違反",
+      type: "meme",
+      era: "都市伝説",
+      rarity: "UR",
+      cost: 0,
+      atk: 8,
+      hp: 7,
+      freshness: 5,
+      icon: "☣️",
+      desc: "【合体進化】瞬き厳禁の彫刻×顔を見てはいけない男！即攻撃＆無敵バリア＆相手ミーム1体消滅＆相手本体に2ダメージ！"
+    }
+  },
+  {
+    id: "fusion_midnight_urban_legend",
+    materials: ["sr_eight_feet_tall", "n_hanako_san"],
+    result: {
+      id: "fused_nightmare_queen",
+      name: "【合体】令和の都市伝説・怪異の女王",
+      type: "meme",
+      era: "都市伝説",
+      rarity: "SR",
+      cost: 0,
+      atk: 6,
+      hp: 6,
+      freshness: 5,
+      icon: "👻",
+      desc: "【合体進化】八尺様×トイレの花子さん！即攻撃＆相手全ミームの鮮度-1＆メンタル4回復＆1枚ドロー！"
+    }
+  },
+  {
+    id: "fusion_ai_swarm",
+    materials: ["sr_spam_bot_factory", "n_local_llm"],
+    result: {
+      id: "fused_autonomous_swarm",
+      name: "【合体】自律型AIエージェント群",
+      type: "meme",
+      era: "AI・テック",
+      rarity: "UR",
+      cost: 0,
+      atk: 6,
+      hp: 7,
+      freshness: 5,
+      icon: "🤖",
+      desc: "【合体進化】スパムボット量産機×ローカルLLM！即攻撃＆無敵バリア＆相手全体に2ダメージ＆2枚ドロー！"
+    }
+  },
+  {
+    id: "fusion_metaverse_overlord",
+    materials: ["r_vrchat_mute", "ur_deepfake_master"],
+    result: {
+      id: "fused_metaverse_god",
+      name: "【合体】メタバースの支配者（完全受肉）",
+      type: "meme",
+      era: "AI・テック",
+      rarity: "UR",
+      cost: 0,
+      atk: 8,
+      hp: 8,
+      freshness: 5,
+      icon: "👑",
+      desc: "【合体進化】VRChatの無言勢×ディープフェイク職人！即攻撃＆味方全体攻撃+2＆メンタル5回復！"
+    }
+  },
   {
     id: "fusion_soshage_god_account",
     materials: ["r_reroll_loop", "r_daily_mission"],
@@ -738,14 +1080,33 @@ const FUSION_RECIPES = [
   }
 ];
 
-const APP_VERSION = "v3.0";
+const APP_VERSION = "v3.9";
 
 const UPDATE_LOGS = [
   {
-    version: "v3.0",
+    version: "v3.2",
     date: "最新アップデート",
-    title: "📱 第5弾『VOL.5 スマホ・ソシャゲ＆SNSバズ編』＋新システム『📈 トレンド』『🪤 伏せ構文』実装！",
+    title: "👑 BPショップに『100万BP限定・伝説のカード』実装！",
     isLatest: true,
+    items: [
+      { tag: "ショップ限定", color: "#ffd32a", text: "バズポイントショップに新タブ『👑 伝説のカード』を追加！1,000,000 BPで購入できる究極のGODカード『【伝説】インターネットの創世神（アダム＆イヴ・オブ・ミーム）』を実装しました（パック排出なし・最大3枚まで購入してデッキ編成可能）。" }
+    ]
+  },
+  {
+    version: "v3.1",
+    date: "過去アップデート",
+    title: "🤖 第6弾『VOL.6 AI・テクノロジー＆未来インターネット編（全34種）』実装＆第5弾伏せカードバランス調整！",
+    isLatest: false,
+    items: [
+      { tag: "第6弾パック", color: "#00d2ff", text: "新パック『🤖 VOL.6 AI & TECH（全34種）』登場！『シンギュラリティ到達』『サーバー物理破壊』『ディープフェイク職人』や新合体2種・新ボス『超知能AI・オメガ』を追加！" },
+      { tag: "バランス調整", color: "#ff9f43", text: "第5弾の伏せ構文『🚫 ブロック＆通報』をナーフ調整（直接攻撃を無効化＋攻撃ミームの攻撃力-2＆鮮度-1に変更、即破壊を廃止）。" }
+    ]
+  },
+  {
+    version: "v3.0",
+    date: "過去アップデート",
+    title: "📱 第5弾『VOL.5 スマホ・ソシャゲ＆SNSバズ編』＋新システム『📈 トレンド』『🪤 伏せ構文』実装！",
+    isLatest: false,
     items: [
       { tag: "第5弾パック", color: "#ff6b9d", text: "新パック『📱 VOL.5 SOSHAGE（全34種）』登場！GOD2種・新合体レシピ2種・新レンタルデッキ・新ボス『廃課金ランカー』を追加！" },
       { tag: "トレンド(場魔法)", color: "#ffd32a", text: "盤面全体のルールを書き換える『【トレンド】』カード5種を実装！『大炎上トレンド』『通信制限』『おすすめ欄バグ』等で戦況を一変！" },
